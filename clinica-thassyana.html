@@ -4,84 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Clínica Thassyana Estética | Caruaru - PE</title>
+<title>Clínica Thassyana Estética | Nossa Senhora das Dores, Caruaru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--primaria:#4E2A47;--base:#FBF8FB;--tinta:#231520;--acento:#8E4A7C;--destaque:#B08D57;--linha:rgba(0,0,0,.12);--suave:#5B6470;--display:'Bodoni Moda', 'Arial Narrow', sans-serif;--texto:'Instrument Sans', system-ui, sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;background:#fbf7f4;color:#2d2a28;line-height:1.6}
-a{color:inherit}
-.demo{background:#b7846b;color:#ffffff;text-align:center;font-size:13px;padding:8px 16px;font-weight:600}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{padding:20px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-family:'Playfair Display', serif;font-size:22px;font-weight:700;letter-spacing:.5px}
-.logo span{color:#b7846b}
-.hero{background:linear-gradient(135deg,#f6ebe4 0%,#fbf7f4 100%);padding:72px 0 80px}
-.hero h1{font-family:'Playfair Display', serif;font-size:clamp(34px,6vw,56px);line-height:1.1;margin-bottom:16px}
-.hero p{color:#7a716b;font-size:18px;max-width:560px;margin-bottom:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:#b7846b;color:#ffffff;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
-.btn.sec{background:transparent;color:#2d2a28;border:1.5px solid #b7846b}
-.acoes{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:64px 0}
-h2{font-family:'Playfair Display', serif;font-size:32px;margin-bottom:8px}
-.sub{color:#7a716b;margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#ffffff;border-radius:14px;padding:24px;border:1px solid rgba(127,127,127,.15)}
-.card .ic{color:#b7846b;font-size:22px;margin-bottom:8px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:#7a716b;font-size:15px}
-.diferenciais{background:#ffffff}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.info dt{font-weight:600;color:#b7846b;font-size:14px;text-transform:uppercase;letter-spacing:1px}
-.info dd{margin-bottom:18px}
-.mapa{width:100%;height:300px;border:0;border-radius:14px}
-footer{padding:32px 0;color:#7a716b;font-size:14px;text-align:center;border-top:1px solid rgba(127,127,127,.15)}
-.flutuante{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none;font-size:28px}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);background:var(--base);color:var(--tinta);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{background:var(--tinta);color:#d6dbe0;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--base) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.marca{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;text-decoration:none;text-transform:none;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--suave);white-space:nowrap}
+.status .ponto{width:9px;height:9px;border-radius:50%;background:#9AA5B1}
+.status.aberto{color:#1F6B45}.status.aberto .ponto{background:#2E9D62;box-shadow:0 0 0 4px rgba(46,157,98,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texto);font-weight:700;font-size:16px;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#1F8F55;color:#fff}.btn-wa:hover{background:#18764a}
+.btn-contorno{background:transparent;border:2px solid var(--tinta);color:var(--tinta)}.btn-contorno:hover{background:var(--tinta);color:#fff}
+header .btn{padding:10px 16px;font-size:15px}
+.hero{position:relative;overflow:hidden;background:var(--primaria);color:#fff}
+.hero .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:grayscale(.2) contrast(1.05) blur(1px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--primaria) 96%,transparent) 35%,color-mix(in srgb,var(--primaria) 55%,transparent))}
+.poste{position:absolute;left:0;top:0;bottom:0;width:22px;z-index:2;background:repeating-linear-gradient(135deg,#C0362C 0 18px,#fff 18px 36px,#1E3A5F 36px 54px,#fff 54px 72px);background-size:100% 102px;animation:gira 3.2s linear infinite;box-shadow:inset -6px 0 10px rgba(0,0,0,.25),inset 6px 0 10px rgba(255,255,255,.25)}
+@keyframes gira{from{background-position:0 0}to{background-position:0 102px}}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px;padding-left:24px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.6vw,92px);line-height:.95;text-transform:none;letter-spacing:-.3px}
+.hero h1 .fina{display:block;font-family:var(--texto);font-weight:500;color:rgba(255,255,255,.78);font-size:max(.3em,20px);letter-spacing:0;margin-top:16px;text-transform:none;line-height:1.2}
+.hero p.lead{margin-top:20px;font-size:19px;max-width:30em;color:rgba(255,255,255,.86)}
+.provas{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.prova{display:flex;flex-direction:column}
+.prova strong{font-family:var(--display);font-weight:800;font-size:38px;line-height:1.05}
+.prova span{font-size:14px;color:rgba(255,255,255,.72)}
+.prova a{text-decoration:underline;text-underline-offset:3px}
+.estrelas{color:var(--destaque);letter-spacing:2px;font-size:18px}
+.ficha{position:relative;background:#fff;color:var(--tinta);border-radius:18px;padding:26px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:rotate(1deg)}
+.ficha::before,.ficha::after{content:"";position:absolute;top:104px;width:26px;height:26px;border-radius:50%;background:var(--primaria)}
+.ficha::before{left:-13px}.ficha::after{right:-13px}
+.ficha-topo{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;border-bottom:2px dashed #DDE2E7;margin-bottom:18px;min-height:76px}
+.ficha-topo h2{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;text-transform:none}
+.ficha-topo p{font-size:14px;color:var(--suave);margin-top:6px}
+.numero{font-family:var(--display);font-weight:800;font-size:14px;color:var(--acento);border:2px solid var(--acento);border-radius:8px;padding:4px 8px;white-space:nowrap}
+fieldset{border:0;margin-bottom:15px}
+legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label{cursor:pointer;border:1.5px solid #DDE2E7;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;transition:border-color .15s,background .15s;user-select:none}
+.opcoes label:hover{border-color:var(--primaria)}
+.opcoes input:checked+label{background:var(--primaria);border-color:var(--primaria);color:#fff}
+.opcoes input:focus-visible+label{outline:3px solid var(--destaque);outline-offset:2px}
+.opcoes label small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.campo-texto{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #DDE2E7;border-radius:10px}
+.campo-texto:focus{border-color:var(--primaria);outline:none}
+.resumo{font-size:14px;color:var(--suave);margin:4px 0 14px;min-height:21px}.resumo b{color:var(--tinta)}
+.ficha .btn-wa{width:100%;font-size:17px;padding:16px}
+.ficha .btn-wa[aria-disabled="true"]{background:#9FB8AA;cursor:not-allowed}
+.aviso{font-size:12.5px;color:var(--suave);text-align:center;margin-top:10px}
+.galeria{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:230px 230px auto;gap:12px;margin-top:-40px;position:relative;z-index:4}
+.galeria figure{border-radius:14px;overflow:hidden;background:#ddd}
+.galeria figure:first-child{grid-row:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.legenda{grid-column:1/-1;font-size:13px;color:var(--suave)}
+section{padding:92px 0}
+.titulo{font-family:var(--display);font-weight:800;font-size:clamp(38px,4.8vw,60px);line-height:1;text-transform:none}
+.sub{color:var(--suave);font-size:18px;margin-top:12px;max-width:36em}
+.quadro{margin-top:40px;background:var(--tinta);color:#fff;border-radius:20px;padding:40px clamp(22px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:14px 14px}
+.item{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.item h3{font-family:var(--display);font-weight:800;font-size:26px;text-transform:none;white-space:nowrap}
+.item .pontilhado{flex:1;border-bottom:2px dotted rgba(255,255,255,.28);transform:translateY(-6px)}
+.item .valor{font-weight:600;color:var(--destaque);white-space:nowrap;font-size:15px}
+.item p{flex-basis:100%;color:#AEB8C3;font-size:15px;margin-top:-8px}
+.quadro-rodape{grid-column:1/-1;margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#C9D1D9;font-size:15px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.nota-grande{display:flex;align-items:flex-end;gap:16px;margin-top:26px}
+.nota-grande strong{font-family:var(--display);font-weight:800;font-size:124px;line-height:.8;color:var(--primaria)}
+.nota-grande div{padding-bottom:8px}.nota-grande .estrelas{font-size:24px}
+.nota-grande span{display:block;color:var(--suave);font-size:15px}
+.diferenciais{list-style:none;margin-top:30px;display:grid;gap:18px}
+.diferenciais li{display:grid;grid-template-columns:26px 1fr;gap:12px}
+.diferenciais svg{width:26px;height:26px;color:var(--acento)}
+.diferenciais b{display:block;font-size:17px}.diferenciais span{color:var(--suave);font-size:15px}
+.horarios{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:28px}
+.horarios h3{font-family:var(--display);font-weight:800;font-size:28px;text-transform:none}
+.horarios table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.horarios td{padding:11px 0;border-bottom:1px solid var(--linha)}
+.horarios td:last-child{text-align:right;font-weight:600}
+.horarios tr.hoje td{color:var(--primaria);font-weight:700}
+.horarios tr.hoje td:first-child::after{content:"hoje";margin-left:8px;font-size:12px;font-weight:700;background:var(--primaria);color:#fff;border-radius:6px;padding:2px 7px;vertical-align:2px}
+.local{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.local .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.local address{font-style:normal;font-size:19px;margin:20px 0 26px;line-height:1.5}
+.local .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.mapa{width:100%;height:380px;border:0;border-radius:18px}
+.final{background:var(--primaria);color:#fff;text-align:center}
+.final .titulo{font-size:clamp(42px,6.4vw,84px)}
+.final p{font-size:19px;margin:16px auto 30px;max-width:30em;color:rgba(255,255,255,.85)}
+.final .btn-wa{background:#fff;color:var(--primaria);font-size:18px;padding:18px 30px}
+footer{padding:28px 0 96px;font-size:14px;color:var(--suave);text-align:center}
+.flutuante{display:none}
+@media (max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px}
+ .ficha{transform:none}
+ .galeria{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px auto;margin-top:24px}
+ .galeria figure:first-child{grid-column:span 2;grid-row:auto}
+ .quadro{grid-template-columns:1fr}
+ .dupla,.local .wrap{grid-template-columns:1fr;gap:40px}
+ section{padding:72px 0}
+ header .btn{display:none}
+ .flutuante{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+}
+@media (max-width:520px){
+ body{font-size:16px}.poste{width:14px}
+ .hero .wrap{padding-right:18px}
+ .item h3{font-size:22px;white-space:normal}
+ .nota-grande strong{font-size:96px}
+ .status .txt-longo{display:none}
+ .marca{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.poste{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="demo">Demonstração criada para Clínica Thassyana Estética. Este site ainda não é oficial.</div>
+<div class="demo">Demonstração feita para <b>Clínica Thassyana</b>. Este ainda não é o site oficial.</div>
 <header><div class="wrap">
-  <div class="logo">Thassyana <span>Estética</span></div>
-  <a class="btn sec" href="https://wa.me/5581979103342?text=Olá!%20Vim%20pelo%20site%20da%20Clínica%20Thassyana%20e%20gostaria%20de%20agendar%20um%20horário.">WhatsApp</a>
+ <a class="marca" href="#topo">Clínica Thassyana</a>
+ <div class="status" id="status" aria-live="polite"><span class="ponto" aria-hidden="true"></span><span id="status-txt">Horário de hoje</span></div>
+ <a class="btn btn-wa" href="#agendar">WhatsApp</a>
 </div></header>
-
-<div class="hero"><div class="wrap">
-  <h1>Cuidado com a sua pele, no Centro de Caruaru</h1>
-  <p>Tratamentos faciais e corporais com atendimento acolhedor. Agende sua avaliação pelo WhatsApp.</p>
-  <div class="acoes">
-    <a class="btn" href="https://wa.me/5581979103342?text=Olá!%20Vim%20pelo%20site%20da%20Clínica%20Thassyana%20e%20gostaria%20de%20agendar%20um%20horário.">Agendar avaliação</a>
-    <a class="btn sec" href="#onde">Como chegar</a>
+<main id="topo">
+ <div class="hero">
+  <img class="foto" src="img/clinica-thassyana-0.jpg" alt="" referrerpolicy="no-referrer">
+  
+  <div class="wrap">
+   <div>
+    <h1>Pele livre das manchas.<span class="fina">Em Nossa Senhora das Dores, Caruaru.</span></h1>
+    <p class="lead">Escolha aqui do lado e a mensagem chega pronta no nosso WhatsApp. A gente responde rapidinho.</p>
+    <div class="provas">
+     <div class="prova"><strong>5,0 <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span><a href="https://www.google.com/maps/place/?q=place_id:ChIJTSEiwSaLqQcRunDSQTH9hGo" target="_blank" rel="noopener">344 avaliações no Google</a></span></div>
+     <div class="prova"><strong id="hoje-horas">Hoje</strong><span id="hoje-txt">horário de funcionamento</span></div>
+    </div>
+   </div>
+   <form class="ficha" id="agendar" onsubmit="return false" aria-labelledby="ficha-titulo">
+    <div class="ficha-topo"><div><h2 id="ficha-titulo">Agende sua avaliação</h2><p>O primeiro passo é conversar.</p></div><span class="numero" id="numero">Nº 001</span></div>
+    <fieldset><legend>Interesse</legend><div class="opcoes"><input type="radio" name="c0" id="c0_0" value="Avaliação"><label for="c0_0">Avaliação</label><input type="radio" name="c0" id="c0_1" value="Melasma"><label for="c0_1">Melasma</label><input type="radio" name="c0" id="c0_2" value="Manchas no rosto"><label for="c0_2">Manchas no rosto</label><input type="radio" name="c0" id="c0_3" value="Outro cuidado"><label for="c0_3">Outro cuidado</label></div></fieldset>
+<fieldset><legend>Dia</legend><div class="opcoes" id="op-dia"></div></fieldset>
+<fieldset><legend>Período</legend><div class="opcoes" id="op-periodo"></div></fieldset>
+    <p class="resumo" id="resumo" aria-live="polite">Faça suas escolhas.</p>
+    <a class="btn btn-wa" id="btn-enviar" href="#" aria-disabled="true" target="_blank" rel="noopener">Agendar avaliação no WhatsApp</a>
+    <p class="aviso">Indicação dos procedimentos feita na avaliação.</p>
+   </form>
   </div>
-</div></div>
-
-<section><div class="wrap">
-  <h2>Tratamentos</h2>
-  <p class="sub">Indicação feita na avaliação. Valores pelo WhatsApp.</p>
-  <div class="grid"><div class="card"><div class="ic">✦</div><h3>Tratamentos faciais</h3><p>Cuidados para manchas, textura e viço da pele.</p></div><div class="card"><div class="ic">✦</div><h3>Limpeza de pele</h3><p>Pele limpa, renovada e preparada.</p></div><div class="card"><div class="ic">✦</div><h3>Estética corporal</h3><p>Protocolos para contorno e bem-estar.</p></div><div class="card"><div class="ic">✦</div><h3>Avaliação</h3><p>Conversa inicial para entender o seu objetivo.</p></div></div>
-</div></section>
-
-<section class="diferenciais"><div class="wrap">
-  <h2>Por que escolher Clínica Thassyana</h2>
-  <p class="sub">&nbsp;</p>
-  <div class="grid"><div class="card"><div class="ic">●</div><h3>Atendimento humano</h3><p>Recepção e acompanhamento com atenção.</p></div><div class="card"><div class="ic">●</div><h3>Bem avaliada</h3><p>Pacientes satisfeitas que recomendam.</p></div><div class="card"><div class="ic">●</div><h3>Centro da cidade</h3><p>Na Praça Cel. Porto, fácil de chegar.</p></div></div>
-</div></section>
-
-<section id="onde"><div class="wrap">
-  <h2>Onde estamos</h2>
-  <p class="sub">Nossa Senhora das Dores, Caruaru - PE</p>
-  <div class="info">
-    <dl>
-      <dt>Endereço</dt><dd>Praça Cel. Porto, 167 - 1º andar, sala 1 - Nossa Sra. das Dores, Caruaru - PE</dd>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/5581979103342?text=Olá!%20Vim%20pelo%20site%20da%20Clínica%20Thassyana%20e%20gostaria%20de%20agendar%20um%20horário.">+55 81 97910-3342</a></dd>
-      <dt>Agendamento</dt><dd>Pelo WhatsApp, com resposta rápida.</dd>
-    </dl>
-    <iframe class="mapa" loading="lazy" src="https://maps.google.com/maps?q=Clínica+Thassyana+Estética+Praça+Cel.+Porto,+167+-+1º+andar,+sala+1+-+Nossa+Sra.+das+Dores,+Caruaru+-+PE&output=embed" title="Mapa"></iframe>
+ </div>
+ <div class="wrap">
+  <div class="galeria" aria-label="Fotos"><figure><img src="img/clinica-thassyana-0.jpg" alt="Clínica Thassyana" loading="lazy" referrerpolicy="no-referrer"></figure><figure><img src="img/clinica-thassyana-1.jpg" alt="Clínica Thassyana" loading="lazy" referrerpolicy="no-referrer"></figure><figure><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=70" alt="Clínica Thassyana" loading="lazy" referrerpolicy="no-referrer"></figure><p class="legenda">Fotos do Instagram @thassyanaestetica e imagens ilustrativas.</p></div>
+ </div>
+ <section><div class="wrap">
+  <h2 class="titulo">Procedimentos</h2>
+  <p class="sub">Valores e detalhes pelo WhatsApp.</p>
+  <div class="quadro"><div class="item"><h3>Avaliação</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Conversa inicial para entender a sua pele e o seu objetivo.</p></div><div class="item"><h3>Tratamento de melasma</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Protocolo com o Método Dermaglow, acompanhado de perto.</p></div><div class="item"><h3>Manchas faciais</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Cuidado para clarear e uniformizar o tom da pele.</p></div><div class="item"><h3>Acompanhamento</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Retornos para manter o resultado.</p></div>
+   <div class="quadro-rodape"><span>Ficou com vontade? A ficha lá em cima resolve em segundos.</span><a class="btn btn-wa" href="#agendar">Preencher a ficha</a></div>
   </div>
-</div></section>
-
-<footer><div class="wrap">Clínica Thassyana Estética · Praça Cel. Porto, 167 - 1º andar, sala 1 - Nossa Sra. das Dores, Caruaru - PE</div></footer>
-<a class="flutuante" href="https://wa.me/5581979103342?text=Olá!%20Vim%20pelo%20site%20da%20Clínica%20Thassyana%20e%20gostaria%20de%20agendar%20um%20horário." aria-label="Chamar no WhatsApp">✆</a>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap dupla">
+  <div>
+   <h2 class="titulo">Quem vem, volta</h2>
+   <div class="nota-grande"><strong>5,0</strong><div><span class="estrelas" aria-hidden="true">★★★★★</span><span>nota média de 344 avaliações no Google</span></div></div>
+   <ul class="diferenciais"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Especialista em melasma</b><span>Tratamento com o Método Dermaglow.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>7 anos de experiência clínica</b><span>Cuidado acolhedor do primeiro contato ao resultado.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Em Nossa Senhora das Dores</b><span>Fácil de chegar, com o mapa logo abaixo.</span></div></li></ul>
+  </div>
+  <div class="horarios"><h3>Horários</h3><table><tbody id="tabela"></tbody></table></div>
+ </div></section>
+ <section class="local"><div class="wrap">
+  <div>
+   <h2 class="titulo">Onde estamos</h2>
+   <address>Praça Cel. Porto, 167 - 1º andar, sala 1 - Nossa Sra. das Dores, Caruaru - PE, 55006-030</address>
+   <div class="acoes">
+    <a class="btn btn-contorno" href="https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Thassyana+Est%C3%A9tica+Caruaru" target="_blank" rel="noopener">Traçar rota</a>
+    <a class="btn btn-wa" id="wa-direto" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+   </div>
+  </div>
+  <iframe class="mapa" loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Cl%C3%ADnica+Thassyana+Est%C3%A9tica+Pra%C3%A7a+Cel.+Porto%2C+167+-+1%C2%BA+andar%2C+sala+1+-+Nossa+Sra.+das+Dores%2C+Caruaru+-+PE%2C+55006-030&output=embed"></iframe>
+ </div></section>
+ <section class="final"><div class="wrap">
+  <h2 class="titulo">A gente te espera</h2>
+  <p>Faça suas escolhas e mande a ficha. O resto a gente resolve no WhatsApp.</p>
+  <a class="btn btn-wa" href="#agendar">Preencher a ficha</a>
+ </div></section>
+</main>
+<footer><div class="wrap"><a href="https://www.instagram.com/thassyanaestetica/" target="_blank" rel="noopener">Instagram</a> · Clínica Thassyana Estética · Praça Cel. Porto, 167 - 1º andar, sala 1 - Nossa Sra. das Dores, Caruaru - PE, 55006-030 · 81 97910-3342</div></footer>
+<a class="btn btn-wa flutuante" href="#agendar">Agendar avaliação no WhatsApp</a>
+<script>
+(function(){
+ var C = {"agenda": false, "fone": "5581979103342", "horas": {"0": null, "1": [8.0, 17.5], "2": [8.0, 17.5], "3": [8.0, 17.5], "4": [8.0, 17.5], "5": [8.0, 17.5], "6": null}, "campos": ["Interesse"], "texto": "", "dias": true, "periodos": true, "quando": false, "intro": "Olá! Vim pelo site e quero agendar uma avaliação:", "nome": "Clínica Thassyana"};
+ var NOMES=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], CURTOS=['dom','seg','ter','qua','qui','sex','sáb'];
+ var agora=new Date(), hoje=agora.getDay(), h=agora.getHours()+agora.getMinutes()/60;
+ function fmt(x){var hh=Math.floor(x), mm=Math.round((x-hh)*60); if(hh===24&&mm===0) return '24h'; return hh+'h'+(mm?String(mm).padStart(2,'0'):'');}
+ function faixa(d){var r=C.horas[d]; if(!r) return 'Fechado'; if(C.agenda) return 'Com hora marcada'; if(r[0]===0&&r[1]===24) return '24 horas'; return fmt(r[0])+' às '+fmt(r[1]);}
+ var hr=C.horas[hoje], st=document.getElementById('status'), stt=document.getElementById('status-txt');
+ function prox(){for(var k=1;k<=7;k++){var d=(hoje+k)%7; if(C.horas[d]) return (k===1?'amanhã':NOMES[d].toLowerCase())+' às '+fmt(C.horas[d][0]);} return '';}
+ if(C.agenda){stt.textContent='Atendimento com hora marcada';}
+ else if(hr && h>=hr[0] && h<hr[1]){st.classList.add('aberto'); stt.innerHTML='Aberto agora<span class="txt-longo"> · fecha às '+fmt(hr[1])+'</span>';}
+ else if(hr && h<hr[0]){stt.innerHTML='Fechado<span class="txt-longo"> · abre hoje às '+fmt(hr[0])+'</span>';}
+ else {var p=prox(); stt.innerHTML='Fechado'+(p?'<span class="txt-longo"> · abre '+p+'</span>':'');}
+ document.getElementById('hoje-horas').textContent = C.agenda ? 'Com hora marcada' : (hr ? faixa(hoje) : 'Hoje fechado');
+ document.getElementById('hoje-txt').textContent = 'horário de hoje, '+NOMES[hoje].toLowerCase();
+ var tb=document.getElementById('tabela');
+ [1,2,3,4,5,6,0].forEach(function(d){var tr=document.createElement('tr'); if(d===hoje) tr.className='hoje'; tr.innerHTML='<td>'+NOMES[d]+'</td><td>'+faixa(d)+'</td>'; tb.appendChild(tr);});
+ document.getElementById('numero').textContent='Nº '+String(agora.getHours()*60+agora.getMinutes()).padStart(3,'0');
+ var form=document.getElementById('agendar');
+ var opDia=document.getElementById('op-dia'), opPer=document.getElementById('op-periodo');
+ if(opDia){var c=0; for(var i=0;i<10&&c<5;i++){var dt=new Date(agora); dt.setDate(agora.getDate()+i); var d=dt.getDay(), r=C.horas[d]; if(!r) continue; if(i===0 && h>=r[1]-1) continue; var rot=i===0?'Hoje':(i===1?'Amanhã':NOMES[d]); var vdia=rot+' ('+dt.getDate()+'/'+(dt.getMonth()+1)+')'; opDia.insertAdjacentHTML('beforeend','<input type="radio" name="dia" id="d'+i+'" value="'+vdia+'" data-dow="'+d+'" data-hoje="'+(i===0)+'"><label for="d'+i+'">'+rot+'<small>'+CURTOS[d]+' '+dt.getDate()+'/'+(dt.getMonth()+1)+'</small></label>'); c++;}}
+ function periodos(d, ehHoje){ if(!opPer) return; var r=C.horas[d]; if(!r){opPer.innerHTML='';return;} var lista=[]; [['Manhã',r[0],12],['Tarde',12,Math.min(r[1],18)],['Noite',18,r[1]]].forEach(function(p){var ini=Math.max(p[1], ehHoje?Math.ceil(h):0); if(ini<p[2]) lista.push([p[0], fmt(ini)+'–'+fmt(p[2])]);}); opPer.innerHTML = lista.length?'':'<span style="font-size:14px;color:var(--suave)">Escolha outro dia.</span>'; lista.forEach(function(p,k){opPer.insertAdjacentHTML('beforeend','<input type="radio" name="periodo" id="p'+k+'" value="'+p[0]+' ('+p[1]+')"><label for="p'+k+'">'+p[0]+'<small>'+p[1]+'</small></label>');}); }
+ if(opPer) opPer.innerHTML='<span style="font-size:14px;color:var(--suave)">Escolha o dia primeiro.</span>';
+ var btn=document.getElementById('btn-enviar'), res=document.getElementById('resumo'), txt=document.getElementById('c_texto');
+ function val(n){var el=form.querySelector('input[name="'+n+'"]:checked'); return el?el.value:'';}
+ function atualiza(e){
+  if(e && e.target.name==='dia'){periodos(+e.target.dataset.dow, e.target.dataset.hoje==='true');}
+  var linhas=[], falta='';
+  C.campos.forEach(function(rot,i){var v=val('c'+i); if(v) linhas.push(rot+': '+v); else if(!falta) falta=rot.toLowerCase();});
+  if(C.texto){var t=(txt.value||'').trim(); if(t) linhas.push(C.texto+': '+t); else if(!falta) falta=C.texto.toLowerCase();}
+  if(C.dias){var d=val('dia'); if(d) linhas.push('Dia: '+d); else if(!falta) falta='dia';}
+  if(C.periodos){var p=val('periodo'); if(p) linhas.push('Período: '+p); else if(!falta) falta='período';}
+  if(C.quando){var q=val('quando'); if(q) linhas.push('Quando: '+q); else if(!falta) falta='quando';}
+  if(!falta){
+   res.innerHTML='<b>'+linhas.map(function(l){return l.split(': ')[1];}).join(' · ')+'</b>';
+   var msg=C.intro+'\n'+linhas.map(function(l){return '• '+l;}).join('\n');
+   btn.href='https://wa.me/'+C.fone+'?text='+encodeURIComponent(msg); btn.setAttribute('aria-disabled','false');
+  } else { res.textContent='Falta escolher: '+falta+'.'; btn.href='#'; btn.setAttribute('aria-disabled','true'); }
+ }
+ form.addEventListener('change',atualiza); if(txt) txt.addEventListener('input',atualiza);
+ btn.addEventListener('click',function(e){if(btn.getAttribute('aria-disabled')==='true'){e.preventDefault(); atualiza();}});
+ document.getElementById('wa-direto').href='https://wa.me/'+C.fone+'?text='+encodeURIComponent('Olá! Vim pelo site.');
+})();
+</script>
 </body>
 </html>
