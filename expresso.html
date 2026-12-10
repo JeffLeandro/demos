@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Expresso Barbearia | Petrópolis, Caruaru</title>
+<meta name="description" content="Corte e barba com hora marcada em Petrópolis, Caruaru. Agende pelo WhatsApp em poucos toques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#14181F;
+  --azul:#1E3A5F;
+  --vermelho:#C0362C;
+  --azulejo:#F3F6F8;
+  --latao:#B8893B;
+  --linha:#D9E0E6;
+  --suave:#5B6673;
+  --display:'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --texto:'Instrument Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);background:var(--azulejo);color:var(--tinta);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--latao);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* faixa de demonstração */
+.demo{background:var(--tinta);color:#cfd6dd;font-size:13px;text-align:center;padding:7px 16px}
+.demo b{color:#fff;font-weight:600}
+
+/* topo */
+header{position:sticky;top:0;z-index:30;background:rgba(243,246,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.marca{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.5px;line-height:1;text-decoration:none;display:flex;align-items:center;gap:10px}
+.marca .mini-poste{width:10px;height:30px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--vermelho) 0 6px,#fff 6px 12px,var(--azul) 12px 18px,#fff 18px 24px);box-shadow:inset 0 0 0 1px rgba(20,24,31,.15)}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--suave)}
+.status .ponto{width:9px;height:9px;border-radius:50%;background:#9AA5B1}
+.status.aberto{color:#1F6B45}.status.aberto .ponto{background:#2E9D62;box-shadow:0 0 0 4px rgba(46,157,98,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--texto);font-weight:700;font-size:16px;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease, background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:#1F8F55;color:#fff}
+.btn-wa:hover{background:#18764a}
+.btn-contorno{background:transparent;border:2px solid var(--tinta);color:var(--tinta)}
+.btn-contorno:hover{background:var(--tinta);color:#fff}
+header .btn{padding:10px 16px;font-size:15px}
+.wa-ico{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--azul);color:#fff}
+.hero .foto{position:absolute;inset:0;background:center/cover no-repeat;opacity:.28;filter:grayscale(.4) contrast(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(30,58,95,.96) 35%,rgba(30,58,95,.55))}
+.poste{position:absolute;left:0;top:0;bottom:0;width:22px;z-index:2;background:repeating-linear-gradient(135deg,var(--vermelho) 0 18px,#fff 18px 36px,var(--azul) 36px 54px,#fff 54px 72px);background-size:100% 102px;animation:gira 3.2s linear infinite;box-shadow:inset -6px 0 10px rgba(0,0,0,.25), inset 6px 0 10px rgba(255,255,255,.25)}
+@keyframes gira{from{background-position:0 0}to{background-position:0 102px}}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px;padding-left:56px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(52px,7.4vw,104px);line-height:.92;letter-spacing:-.5px;text-transform:uppercase}
+.hero h1 .fina{display:block;font-weight:600;color:#C9D6E4;font-size:.48em;letter-spacing:.5px;margin-top:14px;text-transform:none;line-height:1.1}
+.hero p.lead{margin-top:24px;font-size:19px;max-width:30em;color:#DCE5EE}
+.provas{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.prova{display:flex;flex-direction:column}
+.prova strong{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:#fff}
+.prova span{font-size:14px;color:#B9C7D6}
+.prova a{text-decoration:underline;text-underline-offset:3px}
+.estrelas{color:var(--latao);letter-spacing:2px;font-size:18px}
+
+/* ficha de atendimento (o momento principal) */
+.ficha{position:relative;background:#fff;color:var(--tinta);border-radius:18px;padding:26px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform:rotate(1.2deg)}
+.ficha::before,.ficha::after{content:"";position:absolute;top:118px;width:26px;height:26px;border-radius:50%;background:var(--azul)}
+.ficha::before{left:-13px}.ficha::after{right:-13px}
+.ficha-topo{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;border-bottom:2px dashed var(--linha);margin-bottom:18px;min-height:90px}
+.ficha-topo h2{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;text-transform:uppercase}
+.ficha-topo p{font-size:14px;color:var(--suave);margin-top:6px}
+.numero{font-family:var(--display);font-weight:800;font-size:15px;color:var(--vermelho);border:2px solid var(--vermelho);border-radius:8px;padding:4px 8px;white-space:nowrap}
+fieldset{border:0;margin-bottom:16px}
+legend{font-weight:700;font-size:14px;margin-bottom:8px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes label{cursor:pointer;border:1.5px solid var(--linha);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;transition:border-color .15s, background .15s;user-select:none}
+.opcoes label:hover{border-color:var(--azul)}
+.opcoes input:checked + label{background:var(--azul);border-color:var(--azul);color:#fff}
+.opcoes input:focus-visible + label{outline:3px solid var(--latao);outline-offset:2px}
+.opcoes label small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.resumo{font-size:14px;color:var(--suave);margin:4px 0 14px;min-height:21px}
+.resumo b{color:var(--tinta)}
+.ficha .btn-wa{width:100%;font-size:17px;padding:16px}
+.ficha .btn-wa[aria-disabled="true"]{background:#9FB8AA;cursor:not-allowed}
+.aviso{font-size:12.5px;color:var(--suave);text-align:center;margin-top:10px}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px;margin-top:-40px;position:relative;z-index:4}
+.galeria figure{border-radius:14px;overflow:hidden;background:var(--linha)}
+.galeria figure:first-child{grid-row:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover}
+
+/* seções */
+section{padding:96px 0}
+.titulo{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,64px);line-height:.95;text-transform:uppercase;letter-spacing:-.3px}
+.sub{color:var(--suave);font-size:18px;margin-top:12px;max-width:36em}
+
+/* quadro de serviços: estilo letreiro de preços */
+.quadro{margin-top:44px;background:var(--tinta);color:#fff;border-radius:20px;padding:40px clamp(22px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:14px 14px}
+.item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.item h3{font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.item .pontilhado{flex:1;border-bottom:2px dotted rgba(255,255,255,.28);transform:translateY(-6px)}
+.item .valor{font-weight:600;color:var(--latao);white-space:nowrap;font-size:15px}
+.item p{flex-basis:100%;color:#AEB8C3;font-size:15px;margin-top:-8px}
+.item{flex-wrap:wrap}
+.quadro-rodape{grid-column:1/-1;margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#C9D1D9;font-size:15px}
+
+/* avaliação + horários */
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.nota-grande{display:flex;align-items:flex-end;gap:16px;margin-top:28px}
+.nota-grande strong{font-family:var(--display);font-weight:900;font-size:132px;line-height:.8;color:var(--azul)}
+.nota-grande div{padding-bottom:8px}
+.nota-grande .estrelas{font-size:24px}
+.nota-grande span{display:block;color:var(--suave);font-size:15px}
+.diferenciais{list-style:none;margin-top:32px;display:grid;gap:18px}
+.diferenciais li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.diferenciais svg{width:28px;height:28px;color:var(--vermelho)}
+.diferenciais b{display:block;font-size:17px}
+.diferenciais span{color:var(--suave);font-size:15px}
+.horarios{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:28px}
+.horarios h3{font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase}
+.horarios table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.horarios td{padding:11px 0;border-bottom:1px solid var(--linha)}
+.horarios td:last-child{text-align:right;font-weight:600}
+.horarios tr.hoje td{color:var(--azul);font-weight:700}
+.horarios tr.hoje td:first-child::after{content:"hoje";margin-left:8px;font-size:12px;font-weight:700;background:var(--azul);color:#fff;border-radius:6px;padding:2px 7px;vertical-align:2px}
+
+/* local */
+.local{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.local .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.local address{font-style:normal;font-size:19px;margin:20px 0 26px;line-height:1.5}
+.local .acoes{display:flex;gap:12px;flex-wrap:wrap}
+.mapa{width:100%;height:380px;border:0;border-radius:18px;filter:saturate(.85)}
+
+/* chamada final */
+.final{background:var(--vermelho);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final .titulo{font-size:clamp(46px,7vw,96px)}
+.final p{font-size:19px;margin:16px auto 30px;max-width:30em;color:#FBE3E0}
+.final .btn-wa{background:#fff;color:var(--vermelho);font-size:18px;padding:18px 30px}
+.final .btn-wa:hover{background:#FBE3E0}
+footer{padding:28px 0 96px;font-size:14px;color:var(--suave);text-align:center}
+
+/* botão flutuante (celular) */
+.flutuante{display:none}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-left:44px;padding-top:48px}
+  .ficha{transform:none}
+  .galeria{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px;margin-top:24px}
+  .galeria figure:first-child{grid-column:span 2;grid-row:auto}
+  .quadro{grid-template-columns:1fr}
+  .dupla,.local .wrap{grid-template-columns:1fr;gap:40px}
+  section{padding:72px 0}
+  header .btn{display:none}
+  .flutuante{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .poste{width:14px}
+  .hero .wrap{padding-left:34px;padding-right:18px}
+  .item h3{font-size:24px}
+  .nota-grande strong{font-size:104px}
+  .status span.txt-longo{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .poste{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Demonstração feita para a <b>Expresso Barbearia</b>. Este ainda não é o site oficial.</div>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Expresso Barbearia, início"><span class="mini-poste" aria-hidden="true"></span>Expresso</a>
+    <div class="status" id="status" aria-live="polite"><span class="ponto" aria-hidden="true"></span><span id="status-txt">Horário de hoje</span></div>
+    <a class="btn btn-wa js-wa" href="#agendar"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Agendar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=70')"></div>
+    <div class="poste" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1>Sentou, cortou, saiu no estilo.<span class="fina">Barbearia com hora marcada em Petrópolis, Caruaru.</span></h1>
+        <p class="lead">Escolha o serviço e o horário aqui do lado. A mensagem de agendamento chega pronta no nosso WhatsApp e a gente confirma em instantes.</p>
+        <div class="provas">
+          <div class="prova">
+            <strong>4,9 <span class="estrelas" aria-hidden="true">★★★★★</span></strong>
+            <span><a href="https://www.google.com/maps/search/?api=1&query=Expresso+Barbearia+Caruaru" target="_blank" rel="noopener">Mais de 400 avaliações no Google</a></span>
+          </div>
+          <div class="prova">
+            <strong>Seg a sáb</strong>
+            <span>das 8h às 19h, domingo até 13h</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="ficha" id="agendar" aria-labelledby="ficha-titulo" onsubmit="return false">
+        <div class="ficha-topo">
+          <div>
+            <h2 id="ficha-titulo">Sua ficha</h2>
+            <p>Três escolhas e pronto.</p>
+          </div>
+          <span class="numero" id="numero-ficha">Nº 001</span>
+        </div>
+
+        <fieldset>
+          <legend>Serviço</legend>
+          <div class="opcoes" id="op-servico">
+            <input type="radio" name="servico" id="s1" value="Corte"><label for="s1">Corte</label>
+            <input type="radio" name="servico" id="s2" value="Barba"><label for="s2">Barba</label>
+            <input type="radio" name="servico" id="s3" value="Corte e barba"><label for="s3">Corte e barba</label>
+            <input type="radio" name="servico" id="s4" value="Sobrancelha e pezinho"><label for="s4">Acabamento</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dia</legend>
+          <div class="opcoes" id="op-dia"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Período</legend>
+          <div class="opcoes" id="op-periodo"></div>
+        </fieldset>
+
+        <p class="resumo" id="resumo" aria-live="polite">Escolha o serviço, o dia e o período.</p>
+        <a class="btn btn-wa" id="btn-agendar" href="#" aria-disabled="true" target="_blank" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Enviar ficha no WhatsApp
+        </a>
+        <p class="aviso">Você confirma o horário exato direto com a barbearia.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="galeria" aria-label="Fotos do ambiente">
+      <figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=70" alt="Barbeiro finalizando um corte" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=70" alt="Acabamento de barba com navalha" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=70" alt="Cadeira de barbeiro" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=70" alt="Ferramentas de barbearia" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=600&q=70" alt="Corte degradê" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <h2 class="titulo">O que fazemos</h2>
+      <p class="sub">Valores atualizados pelo WhatsApp. Cada serviço com o tempo que ele pede.</p>
+      <div class="quadro">
+        <div class="item"><h3>Corte</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Degradê, social, tesoura ou máquina.</p></div>
+        <div class="item"><h3>Barba</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Toalha quente, navalha e acabamento.</p></div>
+        <div class="item"><h3>Corte e barba</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>O combo completo num só horário.</p></div>
+        <div class="item"><h3>Acabamento</h3><span class="pontilhado"></span><span class="valor">consulte</span><p>Sobrancelha, pezinho e contorno.</p></div>
+        <div class="quadro-rodape">
+          <span>Quer um horário? A ficha lá em cima resolve em segundos.</span>
+          <a class="btn btn-wa" href="#agendar">Preencher a ficha</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap dupla">
+      <div>
+        <h2 class="titulo">Quem vem, volta</h2>
+        <div class="nota-grande">
+          <strong>4,9</strong>
+          <div><span class="estrelas" aria-hidden="true">★★★★★</span><span>nota média de mais de 400 clientes no Google</span></div>
+        </div>
+        <ul class="diferenciais">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hora marcada de verdade</b><span>Você chega no seu horário e já senta.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l8-16 8 16"/><path d="M7 14h10"/></svg><div><b>Atendimento rápido no WhatsApp</b><span>Resposta em instantes para marcar ou remarcar.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>No coração de Petrópolis</b><span>Fácil de chegar, com o mapa logo abaixo.</span></div></li>
+        </ul>
+      </div>
+      <div class="horarios" aria-labelledby="h-horarios">
+        <h3 id="h-horarios">Horários</h3>
+        <table>
+          <tbody id="tabela-horarios"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="local" id="onde">
+    <div class="wrap">
+      <div>
+        <h2 class="titulo">Onde estamos</h2>
+        <address>R. José Olímpio B. da Silva, 455<br>Petrópolis, Caruaru - PE</address>
+        <div class="acoes">
+          <a class="btn btn-contorno" href="https://www.google.com/maps/dir/?api=1&destination=Expresso+Barbearia+Caruaru" target="_blank" rel="noopener">Traçar rota</a>
+          <a class="btn btn-wa js-wa-direto" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+      <iframe class="mapa" loading="lazy" title="Mapa da Expresso Barbearia" src="https://maps.google.com/maps?q=Expresso+Barbearia+Caruaru+R.+Jos%C3%A9+Ol%C3%ADmpio+455+Petr%C3%B3polis&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="titulo">Seu horário está esperando</h2>
+      <p>Escolha o serviço e mande a ficha. O resto a gente resolve no WhatsApp.</p>
+      <a class="btn btn-wa" href="#agendar">Montar minha ficha</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Expresso Barbearia · R. José Olímpio B. da Silva, 455, Petrópolis, Caruaru - PE · (81) 99288-3711</div>
+</footer>
+
+<a class="btn btn-wa flutuante" href="#agendar">Agendar meu horário</a>
+
+<script>
+(function(){
+  var FONE = '5581992883711';
+  // horários: 0=domingo ... 6=sábado, [abre, fecha] em horas
+  var HORAS = {0:[9,13],1:[8,19],2:[8,19],3:[8,19],4:[8,19],5:[8,19],6:[8,19]};
+  var NOMES = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var CURTOS = ['dom','seg','ter','qua','qui','sex','sáb'];
+  var agora = new Date();
+  var hoje = agora.getDay();
+
+  // status ao vivo
+  var h = agora.getHours() + agora.getMinutes()/60;
+  var hr = HORAS[hoje], st = document.getElementById('status'), stt = document.getElementById('status-txt');
+  if (h >= hr[0] && h < hr[1]) { st.classList.add('aberto'); stt.innerHTML = 'Aberto agora<span class="txt-longo"> · fecha às ' + hr[1] + 'h</span>'; }
+  else {
+    var prox = (h < hr[0]) ? 'hoje às ' + hr[0] + 'h' : (NOMES[(hoje+1)%7].toLowerCase() + ' às ' + HORAS[(hoje+1)%7][0] + 'h');
+    stt.innerHTML = 'Fechado<span class="txt-longo"> · abre ' + prox + '</span>';
+  }
+
+  // tabela de horários
+  var tb = document.getElementById('tabela-horarios'), ordem = [1,2,3,4,5,6,0];
+  ordem.forEach(function(d){
+    var tr = document.createElement('tr'); if (d === hoje) tr.className = 'hoje';
+    tr.innerHTML = '<td>' + NOMES[d] + '</td><td>' + HORAS[d][0] + 'h às ' + HORAS[d][1] + 'h</td>';
+    tb.appendChild(tr);
+  });
+
+  // dias disponíveis (próximos 5)
+  var opDia = document.getElementById('op-dia');
+  for (var i = 0; i < 5; i++) {
+    var dt = new Date(agora); dt.setDate(agora.getDate() + i);
+    var rot = i === 0 ? 'Hoje' : (i === 1 ? 'Amanhã' : NOMES[dt.getDay()]);
+    var val = rot + ' (' + dt.getDate() + '/' + (dt.getMonth()+1) + ')';
+    opDia.insertAdjacentHTML('beforeend', '<input type="radio" name="dia" id="d'+i+'" value="'+val+'" data-dow="'+dt.getDay()+'" data-hoje="'+(i===0)+'"><label for="d'+i+'">'+rot+'<small>'+CURTOS[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1)+'</small></label>');
+  }
+
+  var opPer = document.getElementById('op-periodo');
+  function periodos(dow, ehHoje){
+    var a = HORAS[dow][0], f = HORAS[dow][1], lista = [];
+    [['Manhã',a,12],['Tarde',12,Math.min(f,18)],['Fim de tarde',18,f]].forEach(function(p){
+      var ini = Math.max(p[1], ehHoje ? Math.ceil(h) : 0);
+      if (ini < p[2]) lista.push([p[0], ini + 'h–' + p[2] + 'h']);
+    });
+    opPer.innerHTML = lista.length ? '' : '<span style="font-size:14px;color:var(--suave)">Sem horários restantes neste dia.</span>';
+    lista.forEach(function(p, k){
+      opPer.insertAdjacentHTML('beforeend','<input type="radio" name="periodo" id="p'+k+'" value="'+p[0]+' ('+p[1]+')"><label for="p'+k+'">'+p[0]+'<small>'+p[1]+'</small></label>');
+    });
+  }
+  periodos(hoje, true);
+
+  // número da ficha
+  document.getElementById('numero-ficha').textContent = 'Nº ' + String(agora.getHours()*60 + agora.getMinutes()).padStart(3,'0');
+
+  var form = document.getElementById('agendar'), btn = document.getElementById('btn-agendar'), res = document.getElementById('resumo');
+  function atualiza(e){
+    if (e && e.target.name === 'dia') { var o = e.target; periodos(+o.dataset.dow, o.dataset.hoje === 'true'); }
+    var s = form.servico.value, d = form.dia ? form.dia.value : '', p = form.periodo ? form.periodo.value : '';
+    var ok = s && d && p;
+    if (ok) {
+      res.innerHTML = '<b>' + s + '</b> · ' + d + ' · ' + p;
+      var msg = 'Olá! Vim pelo site e quero agendar:\n• Serviço: ' + s + '\n• Dia: ' + d + '\n• Período: ' + p + '\nQual horário fica melhor?';
+      btn.href = 'https://wa.me/' + FONE + '?text=' + encodeURIComponent(msg);
+      btn.setAttribute('aria-disabled','false');
+    } else {
+      res.textContent = !s ? 'Escolha o serviço, o dia e o período.' : (!d ? 'Agora escolha o dia.' : 'Falta só o período.');
+      btn.href = '#'; btn.setAttribute('aria-disabled','true');
+    }
+  }
+  form.addEventListener('change', atualiza);
+  btn.addEventListener('click', function(e){ if (btn.getAttribute('aria-disabled') === 'true') { e.preventDefault(); res.innerHTML = '<b>Faltam escolhas.</b> ' + res.textContent; } });
+
+  var direto = 'https://wa.me/' + FONE + '?text=' + encodeURIComponent('Olá! Vim pelo site da Expresso Barbearia.');
+  document.querySelectorAll('.js-wa-direto').forEach(function(a){ a.href = direto; });
+})();
+</script>
+</body>
+</html>
