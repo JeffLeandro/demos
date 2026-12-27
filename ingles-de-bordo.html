@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inglês de Bordo — inglês para viagem em 30 dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10181A;--teal:#0E3B43;--teal2:#15525C;--sky:#D7ECEF;--paper:#F7FAFA;--sun:#F2C14E;--line:#C9DCDF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.demo{background:var(--ink);color:#cfdcde;font-size:13px;text-align:center;padding:8px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;color:var(--teal)}
+.logo span{background:var(--sun);padding:0 6px;border-radius:4px;margin-left:2px}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:10px;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--teal2)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#e8b437}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:40px 0 88px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;color:var(--teal)}
+.hero p{font-size:19px;margin:22px 0 32px;max-width:30ch;color:#2b3a3d}
+.hero small{display:block;margin-top:14px;color:#55686b;font-size:14px}
+.pass{background:#fff;border-radius:18px;box-shadow:0 18px 40px -22px rgba(14,59,67,.45);display:grid;grid-template-columns:1fr 110px;overflow:hidden;transform:rotate(-2deg)}
+.pass .main{padding:26px 28px}
+.pass .stub{background:var(--teal);color:#fff;padding:22px 16px;border-left:2px dashed #fff;display:flex;flex-direction:column;justify-content:space-between}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#6b7f82}
+.route{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
+.route b{font-family:'Bricolage Grotesque';font-size:48px;font-weight:800;color:var(--teal)}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 14px);position:relative}
+.route i::after{content:'✈';position:absolute;right:-4px;top:-13px;font-style:normal;font-size:20px;color:var(--teal)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.fields div{font-size:15px;font-weight:600}
+.stub .mono{color:#bcd7db}
+.stub strong{font-family:'Bricolage Grotesque';font-size:30px}
+/* sections */
+section{padding:84px 0}
+.band{background:var(--teal);color:#e8f3f4}
+.band h2{color:#fff}
+h2{font-size:clamp(30px,4vw,44px);color:var(--teal);max-width:20ch;margin-bottom:28px}
+.situ{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.situ p{border-top:2px solid var(--sun);padding-top:16px;font-size:16px}
+.situ q{display:block;font-family:'Bricolage Grotesque';font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;quotes:none}
+.modules{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+.modules>div{padding:22px 0;border-bottom:1px solid var(--line)}
+.modules .wk{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal2);padding-top:26px}
+.modules h3{font-size:22px;color:var(--teal);margin-bottom:4px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.how ul{list-style:none}
+.how li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.how li::before{content:'';position:absolute;left:0;top:22px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.price{background:var(--sky);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.price .val{font-family:'Bricolage Grotesque';font-size:64px;font-weight:800;color:var(--teal);line-height:1}
+.price .val small{font-size:22px;font-weight:700}
+.price ul{list-style:none;margin-top:18px}
+.price li{padding:6px 0}
+.price li::before{content:'→ ';color:var(--teal2);font-weight:700}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--teal);list-style:none}
+summary::after{content:'+';float:right;font-size:22px}
+details[open] summary::after{content:'–'}
+details p{margin-top:10px;max-width:62ch}
+footer{padding:40px 0;font-size:14px;color:#55686b;border-top:1px solid var(--line)}
+@media (max-width:860px){
+ .hero,.how,.price{grid-template-columns:1fr}
+ .situ{grid-template-columns:1fr}
+ .modules{grid-template-columns:1fr}.modules .wk{padding:18px 0 0;border:0}
+ .pass{transform:none}
+ .price{padding:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Página de demonstração · projeto de portfólio (marca e produto fictícios)</div>
+<div class="wrap">
+ <nav><div class="logo">Inglês de <span>Bordo</span></div><a class="btn" href="#preco">Quero minha vaga</a></nav>
+ <header class="hero">
+  <div>
+   <h1>Fale o inglês da viagem, não o da prova.</h1>
+   <p>Em 30 dias, você treina exatamente as conversas do aeroporto, do hotel e do restaurante — com áudios curtos para ouvir no ônibus.</p>
+   <a class="btn sun" href="#preco">Começar por R$ 97</a>
+   <small>Acesso imediato · 7 dias de garantia</small>
+  </div>
+  <div class="pass" aria-label="Cartão de embarque ilustrativo">
+   <div class="main">
+    <div class="mono">CARTÃO DE EMBARQUE · ALUNO</div>
+    <div class="route"><b>GRU</b><i></i><b>JFK</b></div>
+    <div class="fields">
+     <div><span class="mono">DURAÇÃO</span><br>30 dias</div>
+     <div><span class="mono">AULAS</span><br>42 áudios</div>
+     <div><span class="mono">NÍVEL</span><br>Zero</div>
+    </div>
+   </div>
+   <div class="stub"><span class="mono">PORTÃO</span><strong>01</strong><span class="mono">ASSENTO<br>SEU</span></div>
+  </div>
+ </header>
+</div>
+
+<section class="band">
+ <div class="wrap">
+  <h2>As três horas em que o inglês da escola some</h2>
+  <div class="situ">
+   <p><q>“Window or aisle?”</q>No check-in, com fila atrás de você e o atendente falando rápido.</p>
+   <p><q>“Do you have a reservation?”</q>Na recepção do hotel, cansado depois de dez horas de voo.</p>
+   <p><q>“Are you ready to order?”</q>No restaurante, com um cardápio sem nenhuma foto.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>O que você treina, semana por semana</h2>
+  <div class="modules">
+   <div class="wk">SEMANA 1</div><div><h3>Aeroporto e imigração</h3>Check-in, bagagem, portão e as perguntas do oficial da imigração.</div>
+   <div class="wk">SEMANA 2</div><div><h3>Hotel e transporte</h3>Reserva, problemas no quarto, táxi, metrô e pedir informação na rua.</div>
+   <div class="wk">SEMANA 3</div><div><h3>Comer e comprar</h3>Pedir, mudar o pedido, pagar, gorjeta, provador e troca de produto.</div>
+   <div class="wk">SEMANA 4</div><div><h3>Imprevistos</h3>Voo cancelado, farmácia, objeto perdido e como pedir ajuda com calma.</div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap how">
+  <h2>Feito para caber no seu dia</h2>
+  <ul>
+   <li><b>10 minutos por dia.</b> Um áudio, uma situação, um exercício de repetição.</li>
+   <li><b>Pelo celular.</b> Ouça offline, no ônibus ou na fila.</li>
+   <li><b>Frases prontas.</b> Um guia de bolso em PDF para levar na viagem.</li>
+   <li><b>Sem gramática chata.</b> Você aprende a frase inteira, do jeito que se fala.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="preco" style="padding-top:0">
+ <div class="wrap">
+  <div class="price">
+   <div>
+    <span class="mono">ACESSO POR 1 ANO</span>
+    <div class="val"><small>R$</small> 97</div>
+    <ul><li>42 aulas em áudio</li><li>Guia de bolso em PDF</li><li>Exercícios de pronúncia</li><li>7 dias de garantia</li></ul>
+   </div>
+   <div>
+    <a class="btn" href="#" style="width:100%;text-align:center">Garantir minha vaga</a>
+    <p style="margin-top:14px;font-size:15px">Pix ou cartão em até 12x. Se não gostar em 7 dias, devolvemos o valor.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <h2>Dúvidas comuns</h2>
+  <details><summary>Preciso saber algum inglês antes?</summary><p>Não. O curso começa do zero e cada aula traz o áudio, a frase escrita e a tradução.</p></details>
+  <details><summary>Quanto tempo tenho de acesso?</summary><p>Um ano a partir da compra, quantas vezes quiser.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso integral, sem precisar explicar o motivo.</p></details>
+ </div>
+</section>
+
+<div class="wrap"><footer>Inglês de Bordo é uma marca fictícia criada para portfólio. Página feita por Jefferson Leandro.</footer></div>
+</body>
+</html>
