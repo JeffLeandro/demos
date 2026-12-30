@@ -1,0 +1,4 @@
+require('./base.js');
+var pecas=[['ave',peca('l6389103'),0,3,48],['minueto',peca('m11'),0,7,100]],fila=[];
+pecas.forEach(function(p){var ln=O.linha(p[1],p[2],p[3]);var ts=ln.filter(function(x){return !x.r}).map(function(x){return x.t});[4,8,13,18].forEach(function(k){[1.2,2.5].forEach(function(s){if(k<ts.length-2)fila.push([p[0],ln,p[4],k,ts[k],s])})})});
+(function v(i){if(i>=fila.length)return;var f=fila[i],u=60/f[2],r=executa(f[1],f[2],{s:i+1,cents:5,jit:0.01,curva:function(t){return t>=f[4]?t+f[5]/u:t}});ouve(r.pcm,f[1],{bpm:f[2]},function(R){console.log(f[0],'parada antes da nota',f[3],f[5]+'s ->',JSON.stringify(R.travou),'ritmo',R.ritmo,'bpm',R.bpm,'|',R.notas.map(function(n,i){return n.falta?i+':FALTA':n.rit&&n.rit!=='certa'?i+':'+n.rit+Math.round(n.dt*1000):''}).filter(Boolean).join(' '));v(i+1)})})(0);

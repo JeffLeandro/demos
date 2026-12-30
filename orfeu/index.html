@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" manifest="/orfeu/orfeu.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Orfeu, estante de violino</title>
+<meta name="description" content="Agenda, partituras, metrônomo, aulas, métodos e análise de afinação e ritmo para violino.">
+<meta name="theme-color" content="#3c130d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Orfeu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="76x76" href="/orfeu/icones/76.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/orfeu/icones/152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/orfeu/icones/180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/orfeu/icones/192.png">
+<link rel="manifest" href="/orfeu/app.webmanifest">
+<link rel="stylesheet" href="/orfeu/orfeu.css?v=d604e34f">
+<script>
+window.onerror=function(m,u,l,c){var d=document.getElementById('falha');if(!d){d=document.createElement('div');d.id='falha';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#b3122e;color:#fff;padding:10px 14px;font:15px/1.4 Helvetica,Arial,sans-serif';if(document.body)document.body.appendChild(d);}d.innerHTML='Algo travou. Tire um print desta tela e mande para o Claude: <b></b> <a href="" style="color:#fff">Recarregar</a>';d.getElementsByTagName('b')[0].appendChild(document.createTextNode(m+' ('+l+':'+(c||0)+')'));};
+</script>
+</head>
+<body>
+<nav id="braco" aria-label="Seções"></nav>
+<main id="tela"><p class="carr">Abrindo o estojo</p></main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<noscript><p style="color:#fff;padding:20px">Este app precisa do JavaScript ligado no navegador.</p></noscript>
+<script id="orf" src="/orfeu/orfeu.js?v=d604e34f"></script>
+</body>
+</html>
