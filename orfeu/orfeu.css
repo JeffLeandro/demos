@@ -52,7 +52,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .lk { color: #7a2a1c; font-weight: 700; padding: 8px 0; display: inline-block; }
 .seg { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 0 10px; }
 .seg button { min-height: 46px; min-width: 46px; padding: 8px 14px; margin: 0 -1px 6px 0; border: 1px solid #6f8a90; background: #fff; }
-.seg button.on { background: #f0b74a; border-color: #f0b74a; font-weight: 700; }
+.seg button.on { background: #f0b74a; border-color: #f0b74a; font-weight: 700; } .seg button.on + button.on { border-left-color: #14272c; }
 .chips { margin: 0 0 14px; }
 .chips button { min-height: 44px; padding: 8px 14px; margin: 0 6px 6px 0; color: #fff; border: 1px solid #5c8790; }
 .chips button.on { background: #f0b74a; border-color: #f0b74a; color: #14272c; font-weight: 700; }
@@ -60,7 +60,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .op.on { background: #14272c; border-color: #14272c; color: #fff; }
 
 /* ---- folhas de papel ---- */
-.folha { background: #fff; padding: 20px 22px; margin: 0 0 16px; }
+.folha { background: #fff; color: #14272c; padding: 20px 22px; margin: 0 0 16px; }
 .folha h2, .trs h2, .dias h2, .mod h2, #lista h2, #minhas h2 { font: 400 29px/1.1 "League Gothic", "Arial Narrow", sans-serif; letter-spacing: .01em; margin: 0 0 8px; }
 .folha h2 + p, .folha p + p { margin-top: 0; }
 .folha p { margin-bottom: 12px; max-width: 68ch; }

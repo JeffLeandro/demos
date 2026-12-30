@@ -74,13 +74,13 @@ function fecha(tit, aut, ts, f, q, ms, men) {
   var g = O.achaModo(P), k = -1, mud = false; abc = abc.replace(/(^K:|\[K:)([A-G][b#]?)(?=\]|\n)/gm, function (x, a) { var y = g[++k]; if (!y || !(y.s > 0.5 || (men && men[y.f]))) return x; mud = true; return a + O.tomAbc(y.f, true); }); if (mud) P = O.abc('X:1\nT:' + tit + '\n' + abc);
   return { t: tit || 'Música importada', c: aut || '', abc: abc, P: P };
 }
-/* o arquivo MIDI nao diz se a musica comeca no meio do compasso. aqui se acha a anacruse que deixa as notas longas nos tempos fortes.
-   pesos ajustados em 1.432 pecas cuja anacruse e conhecida: acerta 86 em cada 100 (sem isto, 75) */
+/* o arquivo MIDI nao diz se a musica comeca no meio do compasso. aqui se acha onde cai a primeira barra: a que deixa as notas longas
+   nos tempos fortes. pesos ajustados em 1.432 pecas cuja anacruse e conhecida: acerta 86 em cada 100 (sem isto, 75) */
 function anacruse(r, ts) {
   var len = ts[0] * 4 / ts[1], bt = ts[1] === 8 && ts[0] % 3 === 0 ? 1.5 : 4 / ts[1], pk, q, b = 0, s;
   function perto(p) { return p < 0.02 || len - p < 0.02; } function em(v, pk) { return ((v - pk) % len + len) % len; }
   function vale(pk) { var s = 0, t = 0, i, u = r[r.length - 1]; for (i = 0; i < r.length; i++) { var x = r[i], io = Math.min(r[i + 1] ? r[i + 1].a - x.a : x.b - x.a, len), p = em(x.a, pk), w = Math.min(io, 4) * 3.68 + 0.07; if (perto(p)) p = 0; t += w; s += w * (p < 0.02 ? 1 : Math.abs(p - len / 2) < 0.02 && ts[0] % 4 === 0 ? 0.284 : Math.abs(p / bt - Math.round(p / bt)) < 0.02 ? 0.061 : 0); if (p > 0.02 && p + io > len + 0.02) s -= 0.239 * Math.min(1, p + io - len) * w; } return s / t + (perto(em(u.a, pk)) ? 0.007 : 0) + (em(u.b, pk) < 0.06 || len - em(u.b, pk) < 0.06 ? 0.004 : 0); }
-  s = vale(0) + 0.091; for (pk = 0.5; pk < len - 0.01; pk += 0.5) { q = vale(pk) - (pk > len / 2 ? 0.116 : 0); if (q > s) { s = q; b = pk; } } return b;
+  s = vale(0) + 0.091; for (pk = 0.25; pk < len - 0.01; pk += 0.25) { q = vale(pk) - (pk > len / 2 ? 0.116 : 0) - (Math.abs(pk * 2 - Math.round(pk * 2)) > 0.1 ? 0.08 : 0); if (q > s) { s = q; b = pk; } } return b;
 }
 /* ---- MIDI: a melodia mais aguda, arredondada tempo a tempo para a figura mais simples que explica os ataques ----
    op.tr: qual trilha; op.pk: tamanho da anacruse em seminimas; op.t, op.c: nome e autor ja sabidos */
@@ -122,7 +122,7 @@ I.midi = function (u, nome, op) {
   function qz(v, fim) { var k = Math.floor(v + (fim ? -0.02 : 0.02)), g = grade(k); if (!g) g = Math.abs((v - k) * 4 - Math.round((v - k) * 4)) < 0.1 ? 4 : Math.abs((v - k) * 3 - Math.round((v - k) * 3)) < 0.1 ? 3 : 4; return k + Math.round((v - k) * Math.max(g, fim ? (g === 3 || g === 6 ? g : 4) : g)) / Math.max(g, fim ? (g === 3 || g === 6 ? g : 4) : g); }
   var r = []; O.cada(ls, function (x) { var a2 = qz(x.a), b2 = qz(x.b, true); if (b2 <= a2 + 0.01) b2 = a2 + 0.125; var ul = r[r.length - 1]; if (ul && a2 < ul.a + 0.01) { if (x.b - x.a > (ul.rb - ul.ra) * 4 && x.m > ul.m - 13) { ul.m = x.m; ul.b = b2; } return; } if (ul && ul.b > a2) ul.b = a2; r.push({ a: a2, b: b2, m: x.m, gr: x.gr, ra: x.a, rb: x.b }); });
   for (i = 0; i < r.length - 1; i++) { var tt = r[i + 1].a - r[i].a, ga = r[i + 1].a - r[i].b; if (ga < 0.01) continue; if (ga < 0.14 || ga < tt * 0.2) r[i].b = r[i + 1].a; else if (tt <= 1.01 && Math.abs(ga - tt / 2) < 0.03) { r[i].b = r[i + 1].a; r[i].st = true; } }
-  var pk = op.pk; if (pk === undefined && cmp.length < 2 && r[0].a < 0.01 && r.length > 15) pk = anacruse(r, cmp.length ? cmp[0].slice(1) : [4, 4]);
+  var pk = op.pk; if (pk === undefined && cmp.length < 2 && r.length > 15) pk = anacruse(r, cmp.length ? cmp[0].slice(1) : [4, 4]);
   /* compassos, tons e andamentos ao longo da musica */
   function val(l, t) { var i, v = null; for (i = 0; i < l.length && l[i][0] <= t + 0.02; i++) v = l[i]; return v; }
   var fg = null; if (!tom.length) { var be = 0, me = -1; for (i = -5; i <= 5; i++) { var pc = {}, ct = 0; O.cada(O.acTom(i), function (ac, g) { pc[(O.midi(28 + g, ac)) % 12] = 1; }); O.cada(r, function (x) { if (pc[x.m % 12]) ct += x.b - x.a; }); if (ct - Math.abs(i) * 0.01 > me) { me = ct - Math.abs(i) * 0.01; be = i; } } fg = be; }
