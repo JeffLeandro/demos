@@ -375,7 +375,7 @@ function menu(){
   each('#papers button',function(b){b.className=b.getAttribute('data-p')===paper?'on':''});
   $('delp').textContent=ask==='page'?'Toque de novo para apagar de vez':'Apagar esta folha';
   var n=0,i,q;try{for(i=0;i<localStorage.length;i++){q=localStorage.key(i);if(q.indexOf('cad:')===0)n+=localStorage.getItem(q).length*2}}catch(e){}
-  $('use').textContent=okStore?'Guardado neste aparelho. Espaço usado: '+(n<52429?'menos de 1':Math.round(n/52428.8))+'% de cerca de 5 MB.':'Este navegador não está guardando as folhas.';
+  $('use').textContent=offText()+(okStore?'Guardado neste aparelho. Espaço usado: '+(n<52429?'menos de 1':Math.round(n/52428.8))+'% de cerca de 5 MB.':'Este navegador não está guardando as folhas.');
 }
 function kill(i){flush();st.books[i].p.forEach(function(p){del('p:'+p)});st.books.splice(i,1);ask=null;var b=st.b>i?st.b-1:Math.min(st.b,st.books.length-1);dirty=false;open(b,i===st.b?0:st.i);menu()}
 function show(){ask=ren=null;flush();menu();$('veil').className='veil show'}
@@ -387,6 +387,21 @@ on('delp',function(){if(ask!=='page'){ask='page';menu();return}ask=null;clearTim
 on('img',function(){var c=document.createElement('canvas');c.width=W*1.5;c.height=H*1.5;paint(c.getContext('2d'),1.5,0,0,0,0,W,H);$('shoti').src=c.toDataURL('image/png');$('veil').className='veil';$('shot').className='veil show'});
 on('shotx',function(){$('shot').className='veil';$('shoti').removeAttribute('src')});
 
+/* ---------- abrir sem internet (só na versão hospedada) ---------- */
+var offl='',ac=window.applicationCache;
+function offOk(){offl='ok';if(!get('off')){put('off','1');say('Pronto: já abre sem internet.',8000)}}
+if(ac&&document.documentElement.getAttribute('manifest')){
+  offl='wait';
+  ac.addEventListener('cached',offOk,false);ac.addEventListener('noupdate',offOk,false);
+  ac.addEventListener('updateready',function(){offOk();say('Caderno atualizado. Feche e abra de novo para usar a versão nova.',6000)},false);
+  ac.addEventListener('error',function(){if(navigator.onLine===false||ac.status===1)offl='ok';else{offl='err';say('Ainda não abre sem internet. Feche e abra de novo com a internet ligada.',8000)}},false);
+  if(ac.status===1)offOk();
+}
+function offText(){
+  var t={ok:'Já abre sem internet. ',wait:'Preparando para abrir sem internet. ',err:'Ainda não abre sem internet: feche e abra de novo com a internet ligada. '}[offl]||'';
+  if(navigator.standalone===false)t+='Você está no Safari: as folhas feitas aqui podem não aparecer no ícone. ';
+  return t;
+}
 window.addEventListener('pagehide',flush,false);
 document.addEventListener('visibilitychange',function(){if(document.hidden)flush()},false);
 window.addEventListener('resize',function(){var w=$('app').clientWidth;if(document.activeElement&&document.activeElement.tagName==='INPUT'&&w===lastW)return;lastW=w;layout()},false);
