@@ -110,6 +110,7 @@ IGN1=set('''stemUp stemDown stemNeutral slurUp slurDown slurNeutral slurSolid sl
 POST={'trill':'trill','prall':'prall','mordent':'mordent','turn':'turn','reverseturn':'turn','fermata':'fermata','shortfermata':'fermata','longfermata':'fermata','downbow':'v','upbow':'u','staccato':'.','accent':'>','tenuto':'-','marcato':'^','staccatissimo':'!','portato':'-','open':'open','flageolet':'harm','harmonic':'harm','stopped':'+','thumb':'','espressivo':'','arpeggio':'','prallprall':'prall','pralltriller':'trill','lineprall':'prall','startTrillSpan':'trill','stopTrillSpan':'','segno':'','coda':'','lheel':'','rheel':'','ltoe':'','rtoe':'','signumcongruentiae':'','snappizzicato':'','prallmordent':'prall','upprall':'prall','downprall':'prall','upmordent':'mordent','downmordent':'mordent','pralldown':'prall','prallup':'prall','haydnturn':'turn'}
 DYN=set('ppppp pppp ppp pp p mp mf f ff fff ffff fffff fp sf sff sp spp sfz rfz cr decr rf dim cresc endcr enddecr fz decresc dimin endcresc enddim'.split())
 
+VAZA=[True] # duracao escrita dentro da apojatura vale para a nota seguinte (LilyPond 2.x)
 class P:
     def nova(s): return getattr(s,'novo',False)
     def __init__(s,text,base=None,lang='nederlands',vars=None,seen=None):
@@ -418,7 +419,7 @@ class P:
             return ('tup',f,s.music())
         if c=='scaleDurations': f=s.frac() if s.pk()[0]=='num' else F(1); return ('scale',f,s.music())
         if c in('grace','acciaccatura','appoggiatura','slashedGrace','stemlessGrace'):
-            ld=s.lastdur; m=s.music(); s.lastdur=ld if c!='grace' else s.lastdur; return ('grace',m,c)
+            ld=s.lastdur; m=s.music(); s.lastdur=ld if c!='grace' and not VAZA[0] else s.lastdur; return ('grace',m,c)
         if c=='afterGrace':
             if s.pk()[0]=='num': s.frac()
             a=s.music(); b=s.music(); return ('seq',[a])
@@ -643,16 +644,24 @@ class Ev:
             if k=='repeat':
                 _,ty,cnt,m,alt=n
                 if ty=='unfold' or ty=='percent':
-                    alts=alt[1] if alt else None
+                    alts=alt[1] if alt else None; r0=list(st.rel[0]) if st.rel else None; ini={}; ra=None
                     for i in range(cnt):
+                        if i and r0: st.rel[0]=list(r0) # a oitava relativa se resolve uma vez so; as repeticoes sao copias
                         t=s.ev(m,t,st)
                         if alts:
                             j=max(0,i-(cnt-len(alts)));
-                            if j<len(alts): t=s.ev(alts[j],t,st)
+                            if j<len(alts):
+                                if r0:
+                                    if j not in ini: ini[j]=list(ra) if ra else list(st.rel[0])
+                                    st.rel[0]=list(ini[j])
+                                t=s.ev(alts[j],t,st); ra=list(st.rel[0]) if r0 else None
                     return t
                 if ty=='tremolo':
                     # nota(s) repetidas: escreve por extenso
-                    for i in range(cnt): t=s.ev(m,t,st)
+                    r0=list(st.rel[0]) if st.rel else None
+                    for i in range(cnt):
+                        if i and r0: st.rel[0]=list(r0)
+                        t=s.ev(m,t,st)
                     return t
                 s.ctl.append((t,'rs',st.voice));
                 t=s.ev(m,t,st)

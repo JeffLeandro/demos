@@ -143,6 +143,7 @@ def to_abc(ms, L=F(1,16)):
         if i and m['key']!=key: s+='[K:%s]'%kname(m['key'],m['mode'])
         if i and m['ts']!=ts: s+='[M:%d/%d]'%m['ts']
         key=m['key']; ts=m['ts']
+        if i and m.get('q'): s+='[Q:"%s" 1/4=%d]'%(re.sub(r'["\\]','',m['q'][0]),m['q'][1])
         if m.get('mark'): s+='"^%s"'%re.sub(r'["\\]','',m['mark'])[:24]
         st={'key':keyacc(key)}
         ev=m['ev']; j=0; toks=[]

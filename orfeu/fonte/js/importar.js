@@ -44,11 +44,11 @@ I.xml = function (t, nome) {
   function tx(e, n) { var r = e.getElementsByTagName(n)[0]; return r ? (r.textContent || '').replace(/^\s+|\s+$/g, '') : ''; } O.cada(x.getElementsByTagName('score-part'), function (p) { nomes[p.getAttribute('id')] = tx(p, 'part-name'); });
   var esc = ps[0]; for (i = 0; i < ps.length; i++) if (/viol[ií]n|violon|geige|fiddle/i.test(nomes[ps[i].getAttribute('id')] || '')) { esc = ps[i]; break; }
   var tit = tx(x, 'work-title') || tx(x, 'movement-title') || (nome || '').replace(/\.[^.]*$/, ''), aut = ''; O.cada(x.getElementsByTagName('creator'), function (c) { if (c.getAttribute('type') === 'composer') aut = c.textContent; });
-  var div = 1, f = 0, modo = '', ts = [4, 4], ms = [], q = 0, mm = esc.childNodes, voz, LE = 'CDEFGAB', ts0 = null, f0 = null; O.cada(x.getElementsByTagName('sound'), function (s) { if (!q && s.getAttribute('tempo')) q = Math.round(+s.getAttribute('tempo')); });
+  var div = 1, f = 0, men = {}, ts = [4, 4], ms = [], q = 0, mm = esc.childNodes, voz, LE = 'CDEFGAB', ts0 = null, f0 = null; O.cada(x.getElementsByTagName('sound'), function (s) { if (!q && s.getAttribute('tempo')) q = Math.round(+s.getAttribute('tempo')); });
   O.cada(mm, function (M) {
     if (M.nodeName !== 'measure') return; var ev = [], pre = '', ult = null, gr = '', m = { ev: ev }; voz = null;
     O.cada(M.childNodes, function (n) {
-      if (n.nodeName === 'attributes') { if (tx(n, 'divisions')) div = +tx(n, 'divisions'); if (tx(n, 'fifths') !== '') { f = +tx(n, 'fifths'); modo = tx(n, 'mode'); if (f0 !== null && f !== m.f) pre += '[K:' + O.tomAbc(f) + ']'; } if (tx(n, 'beats')) { var b = O.soma(O.cada(tx(n, 'beats').split('+'), Number)); ts = [b, +tx(n, 'beat-type')]; if (ts0) pre += '[M:' + ts[0] + '/' + ts[1] + ']'; } }
+      if (n.nodeName === 'attributes') { if (tx(n, 'divisions')) div = +tx(n, 'divisions'); if (tx(n, 'fifths') !== '') { f = +tx(n, 'fifths'); if (tx(n, 'mode') === 'minor') men[f] = 1; if (f0 !== null && f !== m.f) pre += '[K:' + O.tomAbc(f) + ']'; } if (tx(n, 'beats')) { var b = O.soma(O.cada(tx(n, 'beats').split('+'), Number)); ts = [b, +tx(n, 'beat-type')]; if (ts0) pre += '[M:' + ts[0] + '/' + ts[1] + ']'; } }
       if (n.nodeName === 'barline') { O.cada(n.getElementsByTagName('repeat'), function (r) { if (r.getAttribute('direction') === 'forward') m.rs = 1; else m.re = 1; }); O.cada(n.getElementsByTagName('ending'), function (r) { if (r.getAttribute('type') === 'start') m.volta = parseInt(r.getAttribute('number'), 10) || 1; }); }
       if (n.nodeName !== 'note') return; if (tx(n, 'staff') && tx(n, 'staff') !== '1') return; var v = tx(n, 'voice') || '1'; if (voz === null) voz = v; if (v !== voz || n.getElementsByTagName('cue').length) return;
       var pt = n.getElementsByTagName('pitch')[0], p = null; if (pt) { var s = LE.indexOf(tx(pt, 'step')) + 7 * (+tx(pt, 'octave') + 0), a = +tx(pt, 'alter') || 0; p = { s: s, a: a, m: O.midi(s, a) }; }
@@ -60,31 +60,69 @@ I.xml = function (t, nome) {
     });
     if (f0 === null) { f0 = f; ts0 = ts; } m.f = f; if (ev.length) ms.push(m);
   });
-  return fecha(tit, aut, ts0, f0, q || 80, ms);
+  return fecha(tit, aut, ts0, f0, q || 80, ms, men);
 };
 function abcNota(p, f, ac) { var km = O.acTom(f), g = ((p.s % 7) + 7) % 7, o = Math.floor(p.s / 7) - 4, vi = ac && ac[p.s] !== undefined ? ac[p.s] : km[g], q = ''; if (p.a !== vi) { q = p.a === 0 ? '=' : p.a > 0 ? (p.a > 1 ? '^^' : '^') : (p.a < -1 ? '__' : '_'); if (ac) ac[p.s] = p.a; } q += o >= 1 ? 'cdefgab'.charAt(g) : 'CDEFGAB'.charAt(g); while (o > 1) { q += "'"; o--; } while (o < 0) { q += ','; o++; } return q; }
 function dur(d) { var u = d * 4, i, x, dn = [1, 2, 4, 8, 3, 6, 12, 16]; for (i = 0; i < dn.length; i++) { x = u * dn[i]; if (Math.abs(x - Math.round(x)) < 0.02) { x = Math.round(x); return dn[i] === 1 ? (x === 1 ? '' : '' + x) : (x === 1 ? '' : x) + '/' + dn[i]; } } return '' + Math.round(u); }
-function fecha(tit, aut, ts, f, q, ms) {
+/* men: armaduras que o arquivo disse serem de tom menor. quando ele nao diz, a melodia responde */
+function fecha(tit, aut, ts, f, q, ms, men) {
   var cor = O.cada(ms, function (m) {
-    var ac = {}, i, s = [], e; for (i = 0; i < m.ev.length; i++) { e = m.ev[i]; var pr = '', d = e.d; if (e.tp) { if (!e.junto) { var z = i, n = 0; while (z < m.ev.length && m.ev[z].tp && m.ev[z].tp[0] === e.tp[0] && n < e.tp[0]) { m.ev[z].junto = 1; n++; z++; } pr = '(' + e.tp[0] + ':' + e.tp[1] + ':' + n; } d = e.d * e.tp[0] / e.tp[1]; } s.push(pr + e.pre + (e.ps.length ? (e.ps.length > 1 ? '[' + O.html(e.ps, function (p) { return abcNota(p, m.f, ac); }) + ']' : abcNota(e.ps[0], m.f, ac)) : 'z') + dur(d) + (e.lig ? '-' : '') + e.pos); }
-    return (m.rs ? '|:' : '') + (m.volta ? '[' + m.volta + ' ' : '') + s.join(' ') + (m.re ? ':|' : '|');
+    var ac = {}, i, s = [], e, som; for (i = 0; i < m.ev.length; i++) { e = m.ev[i]; var pr = '', d = e.d; if (e.tp) { if (!e.junto) { var z = i, n = 0; som = 0; while (z < m.ev.length && m.ev[z].tp && m.ev[z].tp[0] === e.tp[0]) { m.ev[z].junto = 1; som += m.ev[z].d; n++; z++; if (n > 1 && Math.abs(som * 2 - Math.round(som * 2)) < 0.02) break; } pr = '(' + e.tp[0] + ':' + e.tp[1] + ':' + n; } d = e.d * e.tp[0] / e.tp[1]; } s.push(pr + e.pre + (e.ps.length ? (e.ps.length > 1 ? '[' + O.html(e.ps, function (p) { return abcNota(p, m.f, ac); }) + ']' : abcNota(e.ps[0], m.f, ac)) : 'z') + dur(d) + (e.lig ? '-' : '') + e.pos); }
+    return (m.rs ? '|:' : '') + (m.cam || '') + (m.volta ? '[' + m.volta + ' ' : '') + s.join(' ') + (m.re ? ':|' : '|');
   }), l = [], i; for (i = 0; i < cor.length; i += 4) l.push(cor.slice(i, i + 4).join('').replace(/\|\|:/g, '|:'));
-  var abc = 'M:' + ts[0] + '/' + ts[1] + '\nL:1/16\nQ:1/4=' + q + '\nK:' + O.tomAbc(f) + '\n' + l.join('\n'), P = O.abc('X:1\nT:' + tit + '\n' + abc); if (!P.ms.length) throw 0; return { t: tit || 'Música importada', c: aut || '', abc: abc, P: P };
+  var abc = 'M:' + ts[0] + '/' + ts[1] + '\nL:1/16\nQ:1/4=' + q + '\nK:' + O.tomAbc(f) + '\n' + l.join('\n'), P = O.abc('X:1\nT:' + tit + '\n' + abc); if (!P.ms.length) throw 0;
+  var g = O.achaModo(P), k = -1, mud = false; abc = abc.replace(/(^K:|\[K:)([A-G][b#]?)(?=\]|\n)/gm, function (x, a) { var y = g[++k]; if (!y || !(y.s > 0.5 || (men && men[y.f]))) return x; mud = true; return a + O.tomAbc(y.f, true); }); if (mud) P = O.abc('X:1\nT:' + tit + '\n' + abc);
+  return { t: tit || 'Música importada', c: aut || '', abc: abc, P: P };
 }
-/* ---- MIDI: melodia mais aguda, arredondada para semicolcheias ou tercinas ---- */
-I.midi = function (u, nome) {
-  function n32(p) { return u[p] * 16777216 + (u[p + 1] << 16) + (u[p + 2] << 8) + u[p + 3]; } var div = (u[12] << 8) | u[13], p = 14, tr = [], bpm = 0, ts = [4, 4], f = null, tit = '';
+/* ---- MIDI: a melodia mais aguda, arredondada tempo a tempo para a figura mais simples que explica os ataques ----
+   op.tr: qual trilha; op.pk: tamanho da anacruse em seminimas; op.t, op.c: nome e autor ja sabidos */
+I.midi = function (u, nome, op) {
+  op = op || {}; function n32(p) { return u[p] * 16777216 + (u[p + 1] << 16) + (u[p + 2] << 8) + u[p + 3]; }
+  var div = (u[12] << 8) | u[13], p = 14, tr = [], tit = '', and = [], cmp = [], tom = [], men = {}, i, x; if (div & 32768) throw 0;
   while (p + 8 <= u.length) {
     var n = n32(p + 4), a = p + 8, b = a + n, t = 0, st = 0, on = {}, l = []; p = b; if (u[a - 8] !== 0x4D) continue;
-    while (a < b) { var v = 0, c; do { c = u[a++]; v = (v << 7) | (c & 127); } while (c & 128); t += v; if (u[a] & 128) st = u[a++]; var h = st >> 4, ch = st & 15; if (st === 255) { var ty = u[a++], z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); if (ty === 0x51 && !bpm) bpm = Math.round(6e7 / ((u[a] << 16) | (u[a + 1] << 8) | u[a + 2])); if (ty === 0x58 && t === 0) ts = [u[a], Math.pow(2, u[a + 1])]; if (ty === 0x59 && f === null) f = u[a] > 127 ? u[a] - 256 : u[a]; if (ty === 3 && !tit) tit = texto(u.subarray(a, a + z)); a += z; } else if (st === 240 || st === 247) { z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); a += z; } else if (h === 9 || h === 8) { var k = u[a++], ve = u[a++]; if (ch === 9) continue; if (h === 9 && ve) on[k] = t; else if (on[k] !== undefined) { l.push({ a: on[k] / div, b: t / div, m: k }); delete on[k]; } } else a += h === 12 || h === 13 ? 1 : 2; }
+    while (a < b) {
+      var v = 0, c; do { c = u[a++]; v = (v << 7) | (c & 127); } while (c & 128); t += v; if (u[a] & 128) st = u[a++]; var h = st >> 4, ch = st & 15;
+      if (st === 255) { var ty = u[a++], z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); if (ty === 0x51) and.push([t / div, 6e7 / ((u[a] << 16) | (u[a + 1] << 8) | u[a + 2])]); if (ty === 0x58) cmp.push([t / div, u[a], Math.pow(2, u[a + 1])]); if (ty === 0x59) { x = u[a] > 127 ? u[a] - 256 : u[a]; tom.push([t / div, x]); if (u[a + 1] === 1) men[x] = 1; } if (ty === 3 && !tit) tit = texto(u.subarray(a, a + z)); a += z; }
+      else if (st === 240 || st === 247) { z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); a += z; }
+      else if (h === 9 || h === 8) { var k = u[a++], ve = u[a++]; if (ch === 9) continue; if (on[k] !== undefined) { if (t > on[k]) l.push({ a: on[k] / div, b: t / div, m: k }); delete on[k]; } if (h === 9 && ve) on[k] = t; }
+      else a += h === 12 || h === 13 ? 1 : 2;
+    }
     if (l.length > 6) tr.push(l);
   }
-  if (!tr.length) throw 0; tr.sort(function (x, y) { return nota(y) - nota(x); }); function nota(l) { var m = O.med(O.cada(l, function (x) { return x.m; })); return (m > 54 && m < 95 ? 40 : 0) + m * 0.4 + Math.min(20, l.length / 20); }
-  var L = tr[0].sort(function (x, y) { return x.a - y.a || y.m - x.m; }), r = [], cap = ts[0] * 4 / ts[1], i; function qz(x) { var s = Math.round(x * 4) / 4, t3 = Math.round(x * 3) / 3; return Math.abs(x - t3) < Math.abs(x - s) - 0.03 ? t3 : s; }
-  O.cada(L, function (x) { var a2 = qz(x.a), b2 = qz(x.b); if (b2 <= a2) b2 = a2 + 0.25; var ul = r[r.length - 1]; if (ul && a2 < ul.a + 0.01) return; if (ul && ul.b > a2) ul.b = a2; r.push({ a: a2, b: b2, m: x.m }); }); for (i = 0; i < r.length - 1; i++) if (r[i + 1].a - r[i].b < 0.26) r[i].b = r[i + 1].a;
-  if (f === null) { var be = 0, me = -1; for (i = -5; i <= 5; i++) { var km = O.acTom(i), pc = {}, ct = 0; O.cada(km, function (ac, g) { pc[(O.midi(28 + g, ac)) % 12] = 1; }); O.cada(r, function (x) { if (pc[x.m % 12]) ct += x.b - x.a; }); if (ct - Math.abs(i) * 0.01 > me) { me = ct - Math.abs(i) * 0.01; be = i; } } f = be; }
-  var ms = [], t0 = Math.floor(r[0].a / cap) * cap, fim = r[r.length - 1].b, j = 0; for (var B = t0; B < fim - 0.01; B += cap) { var ev = [], pos = B; while (j < r.length && r[j].a < B + cap - 0.01) { x = r[j]; if (x.a > pos + 0.01) ev.push({ ps: [], d: x.a - pos, pre: '', pos: '' }); var ate = Math.min(x.b, B + cap), ini = Math.max(x.a, B), g2 = O.grafia(x.m, f); ev.push({ ps: [g2], d: ate - ini, pre: '', pos: '', lig: x.b > B + cap + 0.01 }); pos = ate; if (x.b > B + cap + 0.01) { r[j] = { a: B + cap, b: x.b, m: x.m }; break; } j++; } if (pos < B + cap - 0.01) ev.push({ ps: [], d: B + cap - pos, pre: '', pos: '' }); var x; O.cada(ev, function (e) { if (Math.abs(e.d * 4 - Math.round(e.d * 4)) > 0.05) e.tp = [3, 2]; }); ms.push({ ev: ev, f: f }); }
-  return fecha(tit || (nome || '').replace(/\.[^.]*$/, ''), '', ts, f, bpm || 80, ms);
+  if (!tr.length) throw 0; function pt(q, w) { return q[0] - w[0]; } and.sort(pt); cmp.sort(pt); tom.sort(pt);
+  function nota(l) { var m = O.med(O.cada(l, function (x) { return x.m; })); return (m > 54 && m < 95 ? 40 : 0) + m * 0.4 + Math.min(20, l.length / 20); }
+  var L = op.tr !== undefined && tr[op.tr] ? tr[op.tr] : tr.slice().sort(function (x, y) { return nota(y) - nota(x); })[0]; L.sort(function (x, y) { return x.a - y.a || y.m - x.m; });
+  /* apojaturas: curtinhas, coladas na nota seguinte e fora da grade */
+  var ls = [], gr = []; for (i = 0; i < L.length; i++) { x = L[i]; var du = x.b - x.a, px = null, q; for (q = i + 1; q < L.length && q < i + 5; q++) if (L[q].a > x.a + 0.005) { px = L[q]; break; } if (du < 0.14 && px && Math.abs(px.a - x.b) < 0.02 && Math.abs(x.a * 8 - Math.round(x.a * 8)) > 0.12 && Math.abs(x.a * 6 - Math.round(x.a * 6)) > 0.12) { gr.push(x); continue; } x.gr = gr; gr = []; ls.push(x); }
+  /* grade de cada tempo */
+  var bt = {}, gd = {}; O.cada(ls, function (x) { var k = Math.floor(x.a + 0.02); (bt[k] = bt[k] || []).push(x.a - k); });
+  function grade(k) {
+    if (gd[k]) return gd[k]; var f = bt[k], C = [1, 2, 4, 3, 8, 6, 12, 16], i, g, e, m, bg = 4, bm = 9; if (!f) return (gd[k] = 0);
+    function er(g, tt) { var s = 0; O.cada(f, function (y) { var d = Math.abs(y - Math.round(y * g) / g); s = tt ? s + d : Math.max(s, d); }); return tt ? s / f.length : s; }
+    for (i = 0; i < C.length; i++) if (er(C[i]) < 0.02) return (gd[k] = C[i]);
+    for (i = 2; i < 6; i++) { g = C[i]; m = er(g, true) + 0.006 * g; if (m < bm) { bm = m; bg = g; } } return (gd[k] = bg);
+  }
+  function qz(v, fim) { var k = Math.floor(v + (fim ? -0.02 : 0.02)), g = grade(k); if (!g) g = Math.abs((v - k) * 4 - Math.round((v - k) * 4)) < 0.1 ? 4 : Math.abs((v - k) * 3 - Math.round((v - k) * 3)) < 0.1 ? 3 : 4; return k + Math.round((v - k) * Math.max(g, fim ? (g === 3 || g === 6 ? g : 4) : g)) / Math.max(g, fim ? (g === 3 || g === 6 ? g : 4) : g); }
+  var r = []; O.cada(ls, function (x) { var a2 = qz(x.a), b2 = qz(x.b, true); if (b2 <= a2 + 0.01) b2 = a2 + 0.125; var ul = r[r.length - 1]; if (ul && a2 < ul.a + 0.01) { if (x.b - x.a > (ul.rb - ul.ra) * 4 && x.m > ul.m - 13) { ul.m = x.m; ul.b = b2; } return; } if (ul && ul.b > a2) ul.b = a2; r.push({ a: a2, b: b2, m: x.m, gr: x.gr, ra: x.a, rb: x.b }); });
+  for (i = 0; i < r.length - 1; i++) { var tt = r[i + 1].a - r[i].a, ga = r[i + 1].a - r[i].b; if (ga < 0.01) continue; if (ga < 0.14 || ga < tt * 0.2) r[i].b = r[i + 1].a; else if (tt <= 1.01 && Math.abs(ga - tt / 2) < 0.03) { r[i].b = r[i + 1].a; r[i].st = true; } }
+  /* compassos, tons e andamentos ao longo da musica */
+  function val(l, t) { var i, v = null; for (i = 0; i < l.length && l[i][0] <= t + 0.02; i++) v = l[i]; return v; }
+  var fg = null; if (!tom.length) { var be = 0, me = -1; for (i = -5; i <= 5; i++) { var pc = {}, ct = 0; O.cada(O.acTom(i), function (ac, g) { pc[(O.midi(28 + g, ac)) % 12] = 1; }); O.cada(r, function (x) { if (pc[x.m % 12]) ct += x.b - x.a; }); if (ct - Math.abs(i) * 0.01 > me) { me = ct - Math.abs(i) * 0.01; be = i; } } fg = be; }
+  var ms = [], B = 0, fim = r[r.length - 1].b, j = 0, ts0 = null, f0 = null, q0 = 0, abriu = false, T0 = [4, 4], F0 = 0;
+  while (B < fim - 0.01 && ms.length < 900) {
+    var C1 = val(cmp, B) || [0, 4, 4], len = C1[1] * 4 / C1[2], f = fg !== null ? fg : (val(tom, B) || [0, 0])[1], ev = [], pos = B, cam = ''; if (!B && op.pk) len = op.pk; O.cada(cmp, function (c) { if (c[0] > B + 0.02 && c[0] < B + len - 0.02) len = c[0] - B; });
+    while (j < r.length && r[j].a < B + len - 0.01) {
+      x = r[j]; if (x.a > pos + 0.01) ev.push({ ps: [], d: x.a - pos, pre: '', pos: '' }); var ate = Math.min(x.b, B + len), ini = Math.max(x.a, B), pre = (x.gr && x.gr.length ? '{' + O.cada(x.gr, function (g) { return abcNota(O.grafia(g.m, f), f); }).join('') + '}' : '') + (x.st ? '.' : '');
+      ev.push({ ps: [O.grafia(x.m, f)], d: ate - ini, pre: pre, pos: '', lig: x.b > B + len + 0.01 }); pos = ate; if (x.b > B + len + 0.01) { r[j] = { a: B + len, b: x.b, m: x.m }; break; } j++;
+    }
+    var soPausa = !ev.length; if (pos < B + len - 0.01) ev.push({ ps: [], d: B + len - pos, pre: '', pos: '' });
+    if (!abriu && soPausa) { B += len; continue; } /* silencio antes da primeira nota */
+    O.cada(ev, function (e) { if (Math.abs(e.d * 16 - Math.round(e.d * 16)) > 0.05) e.tp = [3, 2]; });
+    var qv = val(and, B), qn = Math.round(qv ? qv[1] : 80), pr = val(and, B + len); if (!abriu) { T0 = [C1[1], C1[2]]; F0 = f; q0 = qn; } else { if (C1[1] !== ts0[1] || C1[2] !== ts0[2]) cam += '[M:' + C1[1] + '/' + C1[2] + ']'; if (f !== f0) cam += '[K:' + O.tomAbc(f) + ']'; if (Math.abs(qn / q0 - 1) > 0.12 && pr && Math.abs(pr[1] / qn - 1) < 0.02) { cam += '[Q:1/4=' + qn + ']'; q0 = qn; } }
+    abriu = true; ts0 = C1; f0 = f; ms.push({ ev: ev, f: f, cam: cam }); B += len;
+  }
+  return fecha(op.t || tit || (nome || '').replace(/\.[^.]*$/, ''), op.c || '', T0, F0, O.lim(Math.round((val(and, ms.length ? 0.5 : 0) || [0, 80])[1]), 20, 300), ms, men);
 };
 /* cabe no violino? sobe ou desce de oitava, ou transpoe */
 I.ajusta = function (P) { var lo = 999, hi = 0; O.cada(P.ms, function (m) { O.cada(m.ev, function (e) { O.cada(e.ps, function (p) { lo = Math.min(lo, p.m); hi = Math.max(hi, p.m); }); }); }); if (lo >= 55 && hi <= 100) return 0; if (lo < 55) { var u = 12 * Math.ceil((55 - lo) / 12); return hi + u <= 96 ? u : 55 - lo; } return lo - 12 >= 55 ? -12 : 0; };

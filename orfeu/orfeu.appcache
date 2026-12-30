@@ -1,8 +1,8 @@
 CACHE MANIFEST
-# versao d604e34f
+# versao fb12f4a6
 CACHE:
-/orfeu/orfeu.js?v=d604e34f
-/orfeu/orfeu.css?v=d604e34f
+/orfeu/orfeu.js?v=fb12f4a6
+/orfeu/orfeu.css?v=fb12f4a6
 /orfeu/letras/gotica.woff
 /orfeu/letras/texto-forte.woff
 /orfeu/letras/texto.woff
@@ -38,6 +38,8 @@ CACHE:
 /orfeu/dados/p2.json
 /orfeu/dados/p20.json
 /orfeu/dados/p21.json
+/orfeu/dados/p22.json
+/orfeu/dados/p23.json
 /orfeu/dados/p3.json
 /orfeu/dados/p4.json
 /orfeu/dados/p5.json
@@ -45,6 +47,7 @@ CACHE:
 /orfeu/dados/p7.json
 /orfeu/dados/p8.json
 /orfeu/dados/p9.json
+/orfeu/dados/rede.json
 
 NETWORK:
 *

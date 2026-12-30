@@ -22,6 +22,14 @@ Depois é só mandar para o `main`: a Vercel publica sozinha em `/orfeu/`.
 
 O `.abc` leva `T:`, `C:`, `M:`, `L:`, `Q:`, `K:` e as notas, uma voz só, um compasso por barra. O script avisa quando um compasso não fecha a conta. Só entra música de domínio público ou de licença aberta: o endereço é público. Música protegida vai pelo próprio app, em Músicas, Trazer de fora, e fica só no aparelho.
 
+## A busca que sai para a internet
+
+`js/rede.js` procura em dois lugares: a coleção de cellist no GitHub, por meio do índice `dados/rede.json` (só peças de autores em domínio público, já conferidas nota por nota contra a partitura), e o Wikimedia Commons, ao vivo. O arquivo MIDI vai da fonte direto para o aparelho e vira partitura ali mesmo. Aparelho antigo que não consegue conectar na fonte passa pela ponte `/api/orfeu.js`, na raiz do repositório, que só aceita esses endereços.
+
+## Refazer a biblioteca inteira
+
+Só é preciso se mudar um conversor. As fontes não estão no repositório, e os caminhos dentro de `conv/` apontam para onde elas foram baixadas. A ordem é: `modo.py` (tom maior ou menor das canções), `cel_lote.py` e `verdade.py` (coleção de cellist), `bruto.py`, `tons.js`, `empacota.js`, `rede.js` e, para conferir, `valida.js`. O `empacota.js` apaga `dados/` antes de escrever.
+
 ## Regras do iPad 2
 
 - JavaScript ES5, sem `fetch`, sem módulos. O `monta.py` já encolhe em ES5.
@@ -32,4 +40,4 @@ O `.abc` leva `T:`, `C:`, `M:`, `L:`, `Q:`, `K:` e as notas, uma voz só, um com
 
 ## Licenças
 
-Partituras de OpenScore Lieder (CC0), Mutopia (CC0, CC BY e CC BY-SA) e outras fontes abertas; a lista completa está na tela Créditos do app e na ficha de cada música. Símbolos da fonte Bravura e letras League Gothic e Atkinson Hyperlegible sob a SIL Open Font License.
+Partituras de OpenScore Lieder (CC0), Mutopia (CC0, CC BY e CC BY-SA), da coleção Lilypond-Sheet-Music de cellist (livre para usar e compartilhar) e de outras fontes abertas; a lista completa está na tela Créditos do app e na ficha de cada música. Símbolos da fonte Bravura e letras League Gothic e Atkinson Hyperlegible sob a SIL Open Font License.

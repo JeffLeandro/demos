@@ -56,7 +56,7 @@ function env(g, q, d, v, a, r) { g.gain.setValueAtTime(0.0001, q); g.gain.linear
 
 /* toca uma linha (O.linha). op: {bpm, t0, aoTocar(i), fim(cancelado), leg, vol, clique: bool, comp} */
 S.toca = function (ln, op) {
-  if (!S.abre()) return null; if (!op.segue) S.paraTudo(); else if (S.tocando) { S.tocando.vivo = false; clearInterval(S.tocando.id); S.tocando = null; } var ps = op.passo || 1, an = op.ana || 0, u = 60 / op.bpm, p = { vivo: true, fim: op.fim, i: 0, v: 0 }, t0 = op.t0 || ctx.currentTime + 0.12, N = ln.length, tot = N ? ln[N - 1].t + ln[N - 1].d : 0, bt = op.clique ? (an % ps) : 1e9; p.t0 = t0; p.u = u; p.tot = tot; S.tocando = p;
+  if (!S.abre()) return null; if (!op.segue) S.paraTudo(); else if (S.tocando) { S.tocando.vivo = false; clearInterval(S.tocando.id); S.tocando = null; } var ps = op.passo || 1, an = op.ana || 0, u = 60 / op.bpm, p = { vivo: true, fim: op.fim, i: 0, v: 0, b: 0 }, t0 = op.t0 || ctx.currentTime + 0.12, N = ln.length, tot = N ? ln[N - 1].t + ln[N - 1].d : 0, bt = op.clique ? (an % ps) : 1e9; p.t0 = t0; p.u = u; p.tot = tot; S.tocando = p;
   function passo() {
     if (!p.vivo) return; var t = ctx.currentTime, x, q, d, pr;
     while (p.i < N && t0 + ln[p.i].t * u < t + 0.6) {
@@ -65,7 +65,8 @@ S.toca = function (ln, op) {
         var lg = pr && !pr.r && pr.leg, du = x.stac ? Math.min(d * 0.5, 0.25) : x.leg ? d + 0.02 : d * 0.94; O.cada(x.ms, function (m, k) { S.nota(m, q + ga + (x.ms.length > 2 ? k * 0.03 : 0), Math.max(0.06, du - ga), { leg: lg || ga > 0, vol: (op.vol || 0.8) * (x.ms.length > 1 ? 0.6 : 1) }); }); }
       p.i++;
     }
-    while (bt < tot && t0 + bt * u < t + 0.6) { var fr = ((bt - an) % (op.comp || 4) + (op.comp || 4)) % (op.comp || 4); S.clique(t0 + bt * u, fr < 0.02 || (op.comp || 4) - fr < 0.02 ? 2 : 1); bt += ps; }
+    if (op.bts) { while (p.b < op.bts.length && t0 + op.bts[p.b].t * u < t + 0.6) { S.clique(t0 + op.bts[p.b].t * u, op.bts[p.b].f ? 2 : 1); p.b++; } }
+    else while (bt < tot && t0 + bt * u < t + 0.6) { var fr = ((bt - an) % (op.comp || 4) + (op.comp || 4)) % (op.comp || 4); S.clique(t0 + bt * u, fr < 0.02 || (op.comp || 4) - fr < 0.02 ? 2 : 1); bt += ps; }
     var pos = (t - t0) / u; if (op.aoTocar) { while (p.v < N && ln[p.v].t <= pos + 0.02) { op.aoTocar(p.v, ln[p.v]); p.v++; } }
     if (t > t0 + tot * u + 0.25) { p.vivo = false; clearInterval(p.id); if (S.tocando === p) S.tocando = null; if (op.fim) op.fim(false); }
   }

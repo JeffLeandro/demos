@@ -3,7 +3,7 @@ Uso: python3 monta.py            escreve na pasta de cima (a pasta publica /orfe
      python3 monta.py /tmp/x/orfeu/   escreve em outro lugar, para testar"""
 import os,subprocess,hashlib,shutil,json,glob,sys
 R=os.path.dirname(os.path.abspath(__file__))+'/'; S=(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(R.rstrip('/'))).rstrip('/')+'/'; FIXAS=('letras','som','dados','icones')
-ORD='base musica dedo glifos pauta som ouvido gerar importar metodos aulas agenda estante telas'.split()
+ORD='base musica dedo glifos pauta som ouvido gerar importar rede metodos aulas agenda estante telas'.split()
 os.makedirs(S,exist_ok=True)
 js='\n'.join(open(R+'js/%s.js'%f,encoding='utf-8').read() for f in ORD)
 js=js.replace("O.V = '1.0';","O.V = '1.0'; (function () { var s = document.getElementById('orf'), u = s ? s.src : ''; O.raiz = u.replace(/orfeu\\.js.*$/, ''); })();")

@@ -2,6 +2,7 @@ import json,re,os,glob,collections,sys
 from fractions import Fraction as F
 from model import *
 import mx,cap
+from lyparse import dlen
 from gera_classicos import CL,faz,lic,IDX
 from proprias import P as PROP
 OUT=[]
@@ -9,12 +10,29 @@ def q(t): return int(round(t)) if t else 0
 def cabeca(ms,tempo=None,and_=''):
     m=ms[0]; ts='%d/%d'%m['ts']
     return 'M:%s\nL:1/16\n%sK:%s\n'%(ts,('Q:%s1/4=%d\n'%(('"%s" '%and_.replace('"','')) if and_ else '',q(tempo))) if tempo else ('Q:"%s"\n'%and_.replace('"','') if and_ else ''),kname(m['key'],m['mode']))
+def qbpm(z):
+    """(texto, figura, numero) do original -> seminimas por minuto"""
+    if not isinstance(z,(tuple,list)) or len(z)<3 or not z[1] or not z[2]: return None
+    try: d=float(dlen(z[1])) if isinstance(z[1],tuple) else float(z[1]); n=z[2][0] if isinstance(z[2],(tuple,list)) else z[2]; return d*4*float(n)
+    except Exception: return None
+def andamentos(ms,ini):
+    """marca onde o andamento muda no meio da musica"""
+    at=ini
+    for k,m in enumerate(ms):
+        z=m.get('tempo')
+        if not k or not isinstance(z,(tuple,list)): continue
+        tx=re.sub(r'\s+',' ',str(z[0] or '')).strip(); v=qbpm(z)
+        if not v:
+            if re.search(r'tempo\s*(i\b|1|primo)|come prima',tx,re.I): v=ini
+            elif tx and not re.search(r'rit|rall|poco|pi[uù]|meno|molto|a tempo',tx,re.I): v=bpm(tx)
+        if v and 26<=v<=260 and (not at or abs(v-at)>1.5): m['q']=(tx[:24],int(round(v))); at=v
 def limpa(ms):
     for m in ms:
         m.pop('tempo',None)
         if m.get('mark'): m['mark']=str(m['mark'])[:20]
     return ms
 def poe(id,t,c,cat,al,ms,tempo=None,and_='',g='',lic_='CC0-1.0',src='',met='',n=0,fl='',extra=None):
+    if cat!='estudo' and tempo: andamentos(ms,tempo)
     ms=limpa(ms)
     al_=[midi(p) for m in ms for x in m['ev'] for p in x['p']]; tr=0
     if al_ and cat!='estudo' and min(al_)<55:
@@ -70,23 +88,40 @@ for i,c in enumerate(CL):
     for m in ms[:2]:
         if m.get('tempo'):
             z=m['tempo']; an=z[0] or ''
-            if z[1] and z[2]:
-                try: tp=float(z[1])*4*float(z[2])
-                except Exception: pass
+            tp=qbpm(z) or tp
     if not tp: tp=bpm(an) or bpm(ti)
     if ti=='@polska':
         pol+=1; x=IDX.get(f) or {}; ti='Dança sueca nº %d'%pol
         if not tp or tp>170 or tp<60: tp=108
     poe('m%d'%i,ti,co,cat,al,ms,tp if tp and 30<=tp<=220 else None,an[:30],lic_=lic(f),src='mutopia')
 print('classicos',len(OUT),'fora',fora)
+# ---- 2b. melodias da colecao cellist (cordas), escolhidas a mao
+from cel_faz import CEL,converte
+nc=0
+for c in CEL:
+    r,er=converte(c)
+    if er: print('XX',c[3],er); continue
+    ms,bad,_=r; tp=None; an=''
+    if bad: print('ruins',c[3],bad)
+    for m in ms[:2]:
+        if m.get('tempo'):
+            z=m['tempo']; an=str(z[0] or '').strip()
+            tp=qbpm(z) or tp
+            break
+    if not tp: tp=bpm(an) or bpm(c[4])
+    poe('c_'+c[3],c[4],c[5],c[6],c[7],ms,tp if tp and 26<=tp<=230 else None,an[:30],lic_='livre',src='cellist'); nc+=1
+print('cellist',nc)
 # ---- 3. cancoes (OpenScore Lieder)
 sys.path.insert(0,'.')
 from apelidos import AP
 B='/home/claude/fontes/lied/Lieder-main/scores/'
+MODO=json.load(open('/home/claude/conv/modo.json'))
 nl=0; pul=collections.Counter()
 for f in sorted(glob.glob(B+'*/*/*/lc*.mxl')):
     co,se,ti=f[len(B):].split('/')[:3]
     r=mx.root(f); ps=mx.parts(r); ms,tempo,words=mx.read(ps[0][1])
+    for z in MODO.get(re.search(r'lc(\d+)',f)[1],[]):
+        for m in ms[z[0]:z[1]+1]: m['mode']='minor' if z[2] else 'major'
     ms=mx.trim(ms); n=sum(1 for m in ms for x in m['ev'] if x['p'])
     if n<16 or len(ms)<4: pul['curta']+=1; continue
     u=co.split(',_'); cc=(u[1]+' '+u[0]) if len(u)>1 else co; cc=cc.replace('_',' ')
@@ -118,9 +153,7 @@ def kal(pat,met,c,g):
         for m in ms[:1]:
             if m.get('tempo'):
                 z=m['tempo']; an=z[0] or ''
-                if z[1] and z[2]:
-                    try: tp=float(z[1])*4*float(z[2])
-                    except Exception: pass
+                tp=qbpm(z) or tp
         h=p.header; tt=str(h.get('title') or h.get('piece') or '')
         poe('%s%d'%(met,num),'nº %d'%num,c,'estudo','',ms,tp or bpm(an),an[:30],g=g,src='kallimacheia',met=met,n=num,fl='ruim' if len(bad)>3 else '',extra={'tt':tt[:60]}); k+=1
     print(met,k)

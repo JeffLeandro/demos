@@ -47,7 +47,7 @@ O.tira = function (k) { delete mem[k]; try { window.localStorage.removeItem(PRE 
 O.traz = function (url, ok, erro, tipo) {
   var x = new XMLHttpRequest();
   try {
-    x.open('GET', (O.raiz || '') + url, true); if (tipo) x.responseType = tipo;
+    x.open('GET', /^(https?:|\/)/.test(url) ? url : (O.raiz || '') + url, true); if (tipo) x.responseType = tipo;
     x.onload = function () { if (x.status === 200 || (x.status === 0 && (tipo ? x.response : x.responseText))) ok(tipo ? x.response : x.responseText); else if (erro) erro(x.status); };
     x.onerror = function () { if (erro) erro(0); };
     x.send();

@@ -105,7 +105,7 @@ def trim(ms, keep=1):
     a=0; b=len(ms)
     while a<b and allrest(ms[a]): a+=1
     while b>a and allrest(ms[b-1]): b-=1
-    out=[]; run=0
+    out=[]; run=0; leva=None
     skipped=0
     for i in range(a,b):
         if allrest(ms[i]):
@@ -113,8 +113,11 @@ def trim(ms, keep=1):
             if run>keep: 
                 skipped+=1; out[-1]['wait']=out[-1].get('wait',1)+1; 
                 if ms[i].get('re'): out[-1]['re']=1
+                if ms[i].get('tempo'): leva=ms[i]['tempo']
                 continue
         else: run=0
+        if leva and not ms[i].get('tempo'): ms[i]=dict(ms[i],tempo=leva) # o andamento mudou durante a pausa cortada
+        leva=None
         out.append(ms[i])
     if a and out:
         out[0]=dict(out[0])

@@ -3,17 +3,20 @@ function L(f){vm.runInThisContext(fs.readFileSync('/home/claude/orfeu/js/'+f,'ut
 L('base.js');L('musica.js');L('dedo.js');
 var B=JSON.parse(fs.readFileSync('/home/claude/conv/bruto.json','utf8')),D='/home/claude/orfeu/dados/';
 try{fs.mkdirSync(D)}catch(e){} fs.readdirSync(D).forEach(function(f){fs.unlinkSync(D+f)});
-var LIC=['CC0-1.0','CC-BY-4.0','CC-BY-SA-4.0','CC-BY-SA-2.5','dominio publico'],SRC=['app','mutopia','openscore','kallimacheia','caprice','buttgenbach'];
+var LIC=['CC0-1.0','CC-BY-4.0','CC-BY-SA-4.0','CC-BY-SA-2.5','dominio publico','livre'],SRC=['app','mutopia','openscore','kallimacheia','caprice','buttgenbach','cellist'];
 var COMP=[],GR=[''];function ix(l,v){var i=l.indexOf(v);if(i<0){l.push(v);i=l.length-1;}return i;}
 var mus=B.filter(function(o){return o.cat!=='estudo'}),est=B.filter(function(o){return o.cat==='estudo'});
 var ORD={casamento:0,classico:1,brasil:2,natal:3,tradicional:4,hino:5,concerto:6,bach:7,cancao:8};
 mus.sort(function(a,b){return ORD[a.cat]-ORD[b.cat]||(a.cat==='cancao'?(a.c<b.c?-1:a.c>b.c?1:(a.g<b.g?-1:a.g>b.g?1:a.n-b.n)):0)});
+/* nome que ele reconhece na lista; o original continua na busca */
+var NOME={"l6389103": "Ave Maria (Ellens Gesang III, D. 839)", "l5004835": "Serenata (Ständchen, D. 957 nº 4)", "l5701612": "Canção de Ninar (Wiegenlied)", "l6810863": "Après un rêve (Depois de um sonho)", "l6986302": "Je te veux (Eu te quero)", "l6885211": "Widmung (Dedicatória)", "l29026391": "Élégie (Elegia)", "l6199578": "Morgen! (Amanhã)", "l30321236": "Heidenröslein (Rosinha do campo), D. 257", "l5016466": "Der Lindenbaum (A tília)", "l5014023": "Der Leiermann (O homem do realejo)", "l5015378": "Gute Nacht (Boa noite)", "l5023603": "Frühlingstraum (Sonho de primavera)", "l4987640": "Mondnacht (Noite de luar)", "l6909797": "Die Lotosblume (A flor de lótus)", "l6891758": "Der Nussbaum (A nogueira)", "l4976777": "Im wunderschönen Monat Mai (No belíssimo mês de maio)", "l4978382": "Ich grolle nicht (Não guardo rancor)", "l30707789": "Życzenie (O desejo)", "l6486038": "Home, Sweet Home (Lar, doce lar)", "l6491461": "Marmotte (A marmota)", "l6491377": "Mailied (Canção de maio)", "l32165894": "L’Heure exquise (A hora deliciosa)", "l4919879": "Du bist die Ruh (Tu és a paz)", "l5098612": "Das Fischermädchen (A pescadora)", "l6877413": "Chanson d’avril (Canção de abril)", "l29589143": "Chanson d’amour (Canção de amor)", "l6205441": "The Lost Chord (O acorde perdido)", "l6753259": "Nobody Knows de Trouble I’ve Seen"};
+mus.forEach(function(o){if(NOME[o.id]){o.al=(o.al||'')+' '+O.liso(o.t);o.t=NOME[o.id]}});
 var pac=[],cur=null,tam=0,I=[];
 mus.forEach(function(o){
   var abc=o.abc.replace(/\s+$/,''),P=O.abc('X:1\nT:'+o.t+'\n'+abc),Q=o.tr?O.transpor(P,o.tr):P,r=O.perfil(Q);
   if(!cur||tam+abc.length>58000){cur={};pac.push(cur);tam=0;}
   cur[o.id]=abc;tam+=abc.length;
-  I.push([o.id,o.t,ix(COMP,o.c),ORD[o.cat],r.nivel,P.tom.f,P.tom.modo==='menor'?1:0,P.ms.length,pac.length-1,LIC.indexOf(o.lic),SRC.indexOf(o.src),ix(GR,o.g||''),o.al||0,o.tr||0,Math.round(r.dur)]);
+  I.push([o.id,o.t,ix(COMP,o.c),ORD[o.cat],r.nivel,P.tom.f-(P.tom.md||0),P.tom.modo==='menor'?1:0,P.ms.length,pac.length-1,LIC.indexOf(o.lic),SRC.indexOf(o.src),ix(GR,o.g||''),o.al||0,o.tr||0,Math.round(r.dur)]);
   if(LIC.indexOf(o.lic)<0)console.log('licenca?',o.id,o.lic);
 });
 pac.forEach(function(p,i){fs.writeFileSync(D+'p'+i+'.json',JSON.stringify(p))});
