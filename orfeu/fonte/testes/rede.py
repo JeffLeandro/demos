@@ -11,6 +11,7 @@ def rota(route):
     h={'access-control-allow-origin':'*'}
     if 'raw.githubusercontent' in u:
         p=urllib.parse.unquote(u.split('Lilypond-Sheet-Music/')[1].split('/',1)[1]); route.fulfill(status=200,headers=h,body=open(R+p,'rb').read())
+    elif 'commons.wikimedia' in u and ('zumbido' in u or not modo.get('foi')): modo['foi']=True; route.fulfill(status=200,headers=h,body='{"error":{"code":"cirrussearch-too-busy-error"}}',content_type='application/json')
     elif 'commons.wikimedia' in u: route.fulfill(status=200,headers=h,body=json.dumps(WM),content_type='application/json')
     elif 'Vivo' in u: route.fulfill(status=200,headers=h,body=open('/tmp/vivo.mid','rb').read())
     else: route.fulfill(status=200,headers=h,body=open(R+"Vl, Vlc/Traditional/Loch Lomond/traditional_loch_lomond.midi",'rb').read() if False else open(__import__('glob').glob(R+'Vl, Vlc/Traditional/*/*.midi')[0],'rb').read())
@@ -22,4 +23,4 @@ with sync_playwright() as p:
     pg.click('#rede .lm li:not(.some) a'); pg.wait_for_selector('.ficha',timeout=9000); print('trouxe:',pg.inner_text('.tt'),'|',L(pg.inner_text('.ficha'))[:300]); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/t_rede_1.png')
     modo['direto']=False; pg.evaluate("location.hash='musicas'"); pg.wait_for_selector('#q'); pg.fill('#q','bonnie'); pg.wait_for_timeout(300)
     if pg.query_selector('[data-a=rede]'): pg.click('[data-a=rede]')
-    pg.wait_for_selector('.outras',timeout=9000); print('pela ponte:',L(pg.inner_text('#rede'))[:300]); pg.click('#rede .lm li:not(.some) a'); pg.wait_for_selector('.ficha',timeout=9000); print('trouxe:',pg.inner_text('.tt'),'|',L(pg.inner_text('.ficha'))[-160:]); print(pedidos); print('erros',er); b.close()
+    pg.wait_for_selector('.outras',timeout=9000); print('pela ponte:',L(pg.inner_text('#rede'))[:300]); pg.click('#rede .lm li:not(.some) a'); pg.wait_for_selector('.ficha',timeout=9000); print('trouxe:',pg.inner_text('.tt'),'|',L(pg.inner_text('.ficha'))[-160:]); modo['direto']=True; pg.evaluate("location.hash='musicas'"); pg.wait_for_selector('#q'); pg.fill('#q','zumbido'); pg.wait_for_selector('.outras',timeout=15000); print('ocupado:',L(pg.inner_text('#rede'))[:200]); pg.screenshot(path='/tmp/t_rede_2.png'); print(len(pedidos)); print('erros',er); b.close()

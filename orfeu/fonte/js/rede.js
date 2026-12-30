@@ -17,18 +17,19 @@ var LA = { 'lago dos cisnes': 'swan lake', 'quebra nozes': 'nutcracker', 'bela a
 function deFora(q) { var l = O.liso(q), k; for (k in LA) if (l.indexOf(k) >= 0) return l.replace(k, LA[k]); return ''; }
 /* aoAchar(lista, acabou). cada item: {t, c, s (linha de baixo), b (baixar), nv} */
 N.busca = function (q, aoAchar) {
-  var ps = O.liso(q).split(' ').filter(Boolean), q2 = deFora(q), falta = q2 ? 3 : 2, L = [[], [], []], ja = {}; if (!ps.length) { aoAchar([], true); return; }
-  function pronto(k, l) { L[k] = l; falta--; aoAchar(L[0].concat(L[1], L[2]), falta === 0); }
+  var ps = O.liso(q).split(' ').filter(Boolean), q2 = deFora(q), falta = q2 ? 3 : 2, L = [[], [], []], ja = {}, mudo = false; if (!ps.length) { aoAchar([], true); return; }
+  function pronto(k, l) { L[k] = l; falta--; aoAchar(L[0].concat(L[1], L[2]), falta === 0, mudo); }
   indice(function (I) {
     var r = []; O.cada(I.m, function (x, i) { var k, s = 0; for (k = 0; k < ps.length; k++) { var p = x.liso.indexOf(ps[k]); if (p < 0) return; s += p === 0 || x.liso.charAt(p - 1) === ' ' ? 2 : 0; } r.push([s, i, x]); });
     r.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
     pronto(0, O.cada(r.slice(0, 40), function (y) { var x = y[2], cam = O.cada(x[0].split('/'), encodeURIComponent).join('/'); return { t: x[1], c: x[2], s: x[3] ? 'arranjo de ' + x[3] : '', nv: x[5], url: GH + I.c + '/' + cam + '.midi', op: { tr: 0, pk: x[4], t: x[1], c: x[2] }, o: { n: 'coleção de cellist no GitHub' + (x[3] ? ', arranjo de ' + x[3] : ''), u: 'https://github.com/cellist/Lilypond-Sheet-Music/tree/' + I.c + '/' + cam.replace(/\/[^\/]*$/, '') } }; }));
   }, function () { pronto(0, []); });
-  function commons(q, k) { traz(WM + encodeURIComponent('filemime:midi ' + q), '', function (t) {
-    var d, r = []; try { d = JSON.parse(t); } catch (e) { pronto(k, []); return; } var pg = (d.query && d.query.pages) || []; pg.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+  /* a busca de la as vezes responde que esta ocupada: insiste, e se nao der, avisa */
+  function commons(q, k, vez) { vez = vez || 1; function falhou() { if (vez < 4) setTimeout(function () { commons(q, k, vez + 1); }, 700 * vez); else { mudo = true; pronto(k, []); } } traz(WM + encodeURIComponent('filemime:midi ' + q), '', function (t) {
+    var d, r = []; try { d = JSON.parse(t); } catch (e) { falhou(); return; } if (d.error) { falhou(); return; } var pg = (d.query && d.query.pages) || []; pg.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
     O.cada(pg, function (p) { var i = p.imageinfo && p.imageinfo[0]; if (!i || !i.url) return; var n = p.title.replace(/^File:/, '').replace(/\.midi?$/i, '').replace(/_/g, ' '), em = i.extmetadata || {}, li = em.LicenseShortName ? em.LicenseShortName.value : '', ar = em.Artist ? String(em.Artist.value).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 60) : ''; if (ja[i.url] || CACO.test(n) || (i.duration && i.duration < 14)) return; ja[i.url] = 1; r.push({ t: n, c: '', s: 'Wikimedia Commons', url: i.url.replace(/\?.*$/, ''), op: { t: n }, o: { n: 'Wikimedia Commons' + (ar ? ', enviada por ' + ar : '') + (li ? ', ' + li : ''), u: i.descriptionurl } }); });
     pronto(k, r);
-  }, function () { pronto(k, []); }); }
+  }, falhou); }
   commons(q, 1); if (q2) commons(q2, 2);
 };
 N.baixa = function (it, ok, erro) { traz(it.url, 'arraybuffer', function (b) { var r; try { r = O.importa.midi(new Uint8Array(b), it.t, it.op); } catch (e) { erro(e.livre ? O.importa.LIVRE : 'O arquivo veio, mas não tem uma melodia que dê para ler.', true); return; } r.o = it.o; ok(r); }, function () { erro('Não consegui baixar agora. Confira a internet. Se este aparelho for antigo, traga pelo celular e use Mandar para outro aparelho.'); }); };
