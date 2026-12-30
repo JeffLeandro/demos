@@ -89,11 +89,11 @@ I.midi = function (u, nome, op) {
   op = op || {}; function n32(p) { return u[p] * 16777216 + (u[p + 1] << 16) + (u[p + 2] << 8) + u[p + 3]; }
   var div = (u[12] << 8) | u[13], p = 14, tr = [], tit = '', and = [], cmp = [], tom = [], men = {}, i, x, q; if (div & 32768) throw 0;
   while (p + 8 <= u.length) {
-    var n = n32(p + 4), a = p + 8, b = a + n, t = 0, st = 0, on = {}, l = []; p = b; if (u[a - 8] !== 0x4D) continue;
+    var n = n32(p + 4), a = p + 8, b = Math.min(u.length, a + n), t = 0, st = 0, on = {}, l = []; p = b; if (u[a - 8] !== 0x4D) continue;
     while (a < b) {
-      var v = 0, c; do { c = u[a++]; v = (v << 7) | (c & 127); } while (c & 128); t += v; if (u[a] & 128) st = u[a++]; var h = st >> 4, ch = st & 15;
-      if (st === 255) { var ty = u[a++], z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); if (ty === 0x51) and.push([t / div, 6e7 / ((u[a] << 16) | (u[a + 1] << 8) | u[a + 2])]); if (ty === 0x58) cmp.push([t / div, u[a], Math.pow(2, u[a + 1])]); if (ty === 0x59) { x = u[a] > 127 ? u[a] - 256 : u[a]; tom.push([t / div, x]); if (u[a + 1] === 1) men[x] = 1; } if (ty === 3) { l.nome = texto(u.subarray(a, a + z)); if (!tit) tit = l.nome; } a += z; }
-      else if (st === 240 || st === 247) { z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); a += z; }
+      var v = 0, c; do { c = u[a++]; v = (v << 7) | (c & 127); } while (c & 128); if (v < 0) break; t += v; if (u[a] & 128) st = u[a++]; var h = st >> 4, ch = st & 15;
+      if (st === 255) { var ty = u[a++], z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); if (z < 0 || a + z > b) break; if (ty === 0x51 && (u[a] || u[a + 1])) and.push([t / div, 6e7 / ((u[a] << 16) | (u[a + 1] << 8) | u[a + 2])]); if (ty === 0x58 && u[a] && u[a] < 65 && u[a + 1] < 7) cmp.push([t / div, u[a], Math.pow(2, u[a + 1])]); if (ty === 0x59) { x = u[a] > 127 ? u[a] - 256 : u[a]; tom.push([t / div, x]); if (u[a + 1] === 1) men[x] = 1; } if (ty === 3) { l.nome = texto(u.subarray(a, a + z)); if (!tit) tit = l.nome; } a += z; }
+      else if (st === 240 || st === 247) { z = 0; do { c = u[a++]; z = (z << 7) | (c & 127); } while (c & 128); if (z < 0) break; a += z; }
       else if (h === 9 || h === 8) { var k = u[a++], ve = u[a++]; if (ch === 9) continue; if (on[k] !== undefined) { if (t > on[k]) l.push({ a: on[k] / div, b: t / div, m: k }); delete on[k]; } if (h === 9 && ve) on[k] = t; }
       else a += h === 12 || h === 13 ? 1 : 2;
     }
@@ -127,7 +127,7 @@ I.midi = function (u, nome, op) {
   function val(l, t) { var i, v = null; for (i = 0; i < l.length && l[i][0] <= t + 0.02; i++) v = l[i]; return v; }
   var fg = null; if (!tom.length) { var be = 0, me = -1; for (i = -5; i <= 5; i++) { var pc = {}, ct = 0; O.cada(O.acTom(i), function (ac, g) { pc[(O.midi(28 + g, ac)) % 12] = 1; }); O.cada(r, function (x) { if (pc[x.m % 12]) ct += x.b - x.a; }); if (ct - Math.abs(i) * 0.01 > me) { me = ct - Math.abs(i) * 0.01; be = i; } } fg = be; }
   var ms = [], B = 0, fim = r[r.length - 1].b, j = 0, ts0 = null, f0 = null, q0 = 0, abriu = false, T0 = [4, 4], F0 = 0;
-  while (B < fim - 0.01 && ms.length < 900) {
+  if (r[0].a > 4000) throw 0; var gira = 0; while (B < fim - 0.01 && ms.length < 900 && gira++ < 5000) {
     var C1 = val(cmp, B) || [0, 4, 4], len = C1[1] * 4 / C1[2], f = fg !== null ? fg : (val(tom, B) || [0, 0])[1], ev = [], pos = B, cam = ''; if (!B && pk) len = pk; O.cada(cmp, function (c) { if (c[0] > B + 0.02 && c[0] < B + len - 0.02) len = c[0] - B; });
     while (j < r.length && r[j].a < B + len - 0.01) {
       x = r[j]; if (x.a > pos + 0.01) ev.push({ ps: [], d: x.a - pos, pre: '', pos: '' }); var ate = Math.min(x.b, B + len), ini = Math.max(x.a, B), pre = (x.gr && x.gr.length ? '{' + O.cada(x.gr, function (g) { return abcNota(O.grafia(g.m, f), f); }).join('') + '}' : '') + (x.st ? '.' : '');

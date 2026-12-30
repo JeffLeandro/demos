@@ -97,7 +97,7 @@ O.abc = function (txt) {
       if (c === '(') { abre++; i++; continue; }
       if (c === ')') { if (ult) ult.sc++; i++; continue; }
       if (c === '-') { if (ult) ult.lig = true; i++; continue; }
-      if (c === '>' || c === '<') { j = 0; while (r.charAt(j) === c) j++; if (ult) { var fx = Math.pow(2, -j), a1 = c === '>' ? 2 - fx : fx, a2 = c === '>' ? fx : 2 - fx, nn = ult.nom * a1, y = tipo(nn), dl = ult.d * a1 - ult.d; ult.nom = nn; if (y) { ult.b = y.b; ult.pt = y.p; } ult.d += dl; cur.dur += dl; quebra = a2; } i += j; continue; }
+      if (c === '>' || c === '<') { j = 0; while (r.charAt(j) === c) j++; if (ult && cur) { var fx = Math.pow(2, -j), a1 = c === '>' ? 2 - fx : fx, a2 = c === '>' ? fx : 2 - fx, nn = ult.nom * a1, y = tipo(nn), dl = ult.d * a1 - ult.d; ult.nom = nn; if (y) { ult.b = y.b; ult.pt = y.p; } ult.d += dl; cur.dur += dl; quebra = a2; } i += j; continue; }
       if ((m = /^(::|\[\|\]?|:*\|+[\]|:]*|:+\|*[\]|:]*)/.exec(r)) && m[0]) {
         var b = m[0]; i += b.length;
         if (cur && cur.ev.length) { if (b.charAt(0) === ':') cur.re = 1; if (/\|\||\|\]|\[\|/.test(b) && !/:$/.test(b)) cur.dbl = 1; fecha(); }
