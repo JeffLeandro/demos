@@ -7,7 +7,7 @@
 var N = O.rede = {}, GH = 'https://raw.githubusercontent.com/cellist/Lilypond-Sheet-Music/', WM = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&formatversion=2&origin=*&gsrsearch=', IDX = null, ponte = false;
 function traz(url, tipo, ok, erro) {
   function pela() { O.traz('/api/orfeu?u=' + encodeURIComponent(url), ok, erro, tipo); }
-  if (ponte) { pela(); return; } O.traz(url, ok, function (s) { if (s >= 400) { erro(s); return; } O.traz('/api/orfeu?u=' + encodeURIComponent(url), function (r) { ponte = true; ok(r); }, erro, tipo); }, tipo);
+  if (ponte) { pela(); return; } O.traz(url, function (r) { N.direto = true; ok(r); }, function (s) { if (s >= 400) { N.direto = true; erro(s); return; } O.traz('/api/orfeu?u=' + encodeURIComponent(url), function (r) { ponte = true; ok(r); }, erro, tipo); }, tipo);
 }
 function indice(ok, erro) { if (IDX) { ok(IDX); return; } O.json('dados/rede.json', function (d) { O.cada(d.m, function (x) { x.liso = O.liso(x[1] + ' ' + x[2] + ' ' + (x[8] || '')); }); IDX = d; ok(d); }, erro); }
 /* fragmentos de aula de harmonia nao interessam a ninguem que quer tocar */
