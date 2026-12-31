@@ -249,3 +249,4 @@ input[type=range] { width: 100%; height: 44px; background: transparent; } input[
 }
 .novo .c2 h1, .novo .c3 h1 { max-width: 74%; } .novo .capa1.c2 h1 { font-size: 72px; } .novo .capa1.c3 h1 { font-size: 52px; line-height: 1; }
 @media (max-width: 640px) { .novo .c2 h1, .novo .c3 h1 { max-width: none; } .novo .capa1.c2 h1 { font-size: 48px; } .novo .capa1.c3 h1 { font-size: 38px; } }
+@media (max-width: 640px) { .novo .c1p { display: block; } .novo .c1p > span { display: block; margin: 0 0 8px; } .novo .c1p a { display: inline-block; white-space: nowrap; } }
