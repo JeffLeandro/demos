@@ -214,39 +214,3 @@ input[type=range] { width: 100%; height: 44px; background: transparent; } input[
 }
 @media (prefers-reduced-motion: reduce) { #dedo, #aviso, .pont .esc i { -webkit-transition: none; transition: none; } }
 @media print { #braco, .rodape, .lado, #rel, .volta { display: none; } body { background: #fff; } #tela { margin: 0; } .cab { color: #000; } }
-
-/* ==== teste do visual comercial (?visual=novo) ==== */
-.novo body { background: #0f3942; }
-.novo #braco { background: #2e0e09; }
-.novo #mais { display: none; }
-.novo .bt, .novo .op, .novo .chips button, .novo .busca input, .novo .mais button, .novo .bpm button, .novo .cx input, .novo .cx textarea, .novo #aviso, .novo .alvob, .novo .cordas button { border-radius: 8px; }
-.novo .seg button { border-radius: 0; } .novo .seg button:first-child { border-radius: 8px 0 0 8px; } .novo .seg button:last-child { border-radius: 0 8px 8px 0; }
-.novo .folha, .novo .lm, .novo .la, .novo .ferr, .novo .vazio { border-radius: 4px; } .novo .prog { overflow: hidden; } .novo .mapa a { border-radius: 4px; } .novo .capa { border-radius: 2px 5px 5px 2px; }
-.novo .chips button { background: #1a4c57; border-color: #1a4c57; } .novo .chips button.on { background: #f0b74a; border-color: #f0b74a; }
-.novo .lm .nv, .novo .mapa .nv { border-radius: 4px; }
-.novo .cab h1 { font-size: 52px; } .novo .cab.grande h1 { font-size: 76px; }
-/* a capa: verniz, titulo de cartaz e a folha do dia */
-.novo .capa1 { margin: -22px -26px 26px; padding: 26px 26px 24px; background: #7a2a1c; color: #fff; }
-.novo .c1d { color: #f3d3c4; } .novo .capa1 h1 { font: 400 104px/.92 "League Gothic", "Arial Narrow", sans-serif; margin: 2px 0 6px; } .novo .c1a { font-size: 20px; color: #f7e3da; }
-.novo .c1t { position: relative; } .novo .c1p { position: absolute; right: 0; bottom: 0; text-align: right; } .novo .c1p span { display: block; margin-bottom: 8px; } .novo .c1p a { color: #fff; font-weight: 700; display: inline-block; padding: 8px 0; }
-.novo .c1p i { display: inline-block; width: 26px; height: 8px; border-radius: 4px; margin-left: 4px; background: #a65f50; } .novo .c1p i.est { background: #f0b74a; } .novo .c1p i.dom { background: #8fdcb0; }
-.novo .c1f { display: block; background: #fff; color: #14272c; text-decoration: none; border-radius: 4px; padding: 16px 22px 12px; margin: 18px 0; } .novo .c1f .pt { display: block; } .novo .c1l { display: block; color: #4b6167; font-size: 15.5px; margin-top: 4px; }
-.novo .c1b { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; } .novo .c1b .bt.largo { display: inline-block; width: auto; margin: 0 20px 0 0; padding: 15px 34px; background: #f0b74a; border-color: #f0b74a; color: #14272c; }
-.novo .c1b .barra { margin: 0; } .novo .c1b .rot { color: #f7e3da; } .novo .c1b .seg { margin: 0; } .novo .c1b .seg button { margin-bottom: 0; background: transparent; border-color: #c98d7f; color: #fff; } .novo .c1b .seg button.on { background: #fff; border-color: #fff; color: #7a2a1c; }
-.novo .vez { background: #fff; padding-bottom: 6px; } .novo .vez h2 { font: 400 34px/1.1 "League Gothic", "Arial Narrow", sans-serif; margin: 0; } .novo .vez span { color: #4b6167; } .novo .itens li:last-child { border-bottom: 0; } .novo .prog { padding-bottom: 8px; }
-.novo .itens .tc { color: #4b6167; text-decoration: underline; }
-@media (max-width: 820px) { .novo .capa1 { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; } .novo .capa1 h1 { font-size: 80px; } .novo .c1b { display: block; } .novo .c1b .bt.largo { display: block; margin: 0 0 14px; } }
-@media (max-width: 640px) {
-  .novo .capa1 { margin: -14px -12px 18px; padding: 18px 16px 16px; } .novo .capa1 h1 { font-size: 66px; } .novo .cab h1 { font-size: 42px; } .novo .cab.grande h1 { font-size: 56px; } .novo .c1a { font-size: 17px; } .novo .c1f { padding: 12px 10px 10px; margin: 14px 0; }
-  .novo .c1p { position: static; text-align: left; margin-top: 10px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; } .novo .c1p span { margin: 0; } .novo .c1p i { margin: 0 4px 0 0; }
-  .novo .c1b .barra { -webkit-justify-content: space-between; justify-content: space-between; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } .novo .c1b .rot { font-size: 15.5px; margin-right: 8px; } .novo .c1b .seg { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } .novo .c1b .seg button { padding: 8px 11px; }
-  .novo .folha { border-radius: 0; } .novo .vez { display: -webkit-flex; display: flex; }
-  .novo #braco { height: 60px; overflow: hidden; white-space: normal; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: flex-start; align-content: flex-start; } .novo #braco.aberto { height: 120px; }
-  .novo #braco a, .novo #mais { display: block; width: 20%; height: 60px; line-height: 60px; padding: 0; text-align: center; font: 400 20px/60px "League Gothic", "Arial Narrow", sans-serif; color: #e3c3ae; } .novo #braco .marca { display: none; }
-  .novo #braco #mais ~ a { width: 25%; background: #431811; } .novo #braco a.on, .novo #mais.on, .novo #braco #mais ~ a.on { color: #f0b74a; background: transparent; box-shadow: inset 0 3px 0 #f0b74a; } .novo #braco.aberto #mais { color: #fff; }
-  .novo .rodape { bottom: 60px; }
-  @supports (padding: env(safe-area-inset-bottom)) { .novo #braco { height: calc(60px + env(safe-area-inset-bottom)); } .novo #braco.aberto { height: calc(120px + env(safe-area-inset-bottom)); } .novo .rodape { bottom: calc(60px + env(safe-area-inset-bottom)); } }
-}
-.novo .c2 h1, .novo .c3 h1 { max-width: 74%; } .novo .capa1.c2 h1 { font-size: 72px; } .novo .capa1.c3 h1 { font-size: 52px; line-height: 1; }
-@media (max-width: 640px) { .novo .c2 h1, .novo .c3 h1 { max-width: none; } .novo .capa1.c2 h1 { font-size: 48px; } .novo .capa1.c3 h1 { font-size: 38px; } }
-@media (max-width: 640px) { .novo .c1p { display: block; } .novo .c1p > span { display: block; margin: 0 0 8px; } .novo .c1p a { display: inline-block; white-space: nowrap; } }
