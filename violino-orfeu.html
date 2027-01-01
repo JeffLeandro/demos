@@ -5,10 +5,10 @@
 <title>Orfeu para violino</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Music&display=swap">
-<meta name="description" content="App de treino de violino em português: escolha a música, grave um trecho e veja sua afinação e seu ritmo, nota por nota.">
+<meta name="description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu baixa ou alta e, no fim, mostra onde você correu, atrasou ou desafinou.">
 <link rel="canonical" href="https://demos-jeff.vercel.app/violino-orfeu">
 <meta property="og:title" content="Orfeu para violino">
-<meta property="og:description" content="App de treino de violino em português: escolha a música, grave um trecho e veja sua afinação e seu ritmo, nota por nota.">
+<meta property="og:description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu baixa ou alta e, no fim, mostra onde você correu, atrasou ou desafinou.">
 <meta property="og:url" content="https://demos-jeff.vercel.app/violino-orfeu">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -47,6 +47,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 #dica{margin-top:12px;padding:0 8px;min-height:4.7em}
 #dica b{display:block;font:700 21px/1.3 'Bricolage Grotesque',system-ui,sans-serif}
 .white{background:#fff}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:36px}
+.passo{border-radius:22px;padding:clamp(20px,3vw,32px);background:var(--sky);display:flex;flex-direction:column}
+.passo.forte{background:var(--plum);color:var(--warm)}
+.passo h3{font:700 27px/1.15 'Bricolage Grotesque',system-ui,sans-serif;margin-bottom:10px}
+.passo svg{display:block;width:100%;height:auto;margin-top:22px}
+.diz{list-style:none;margin:18px 0 0;padding:0}.diz li{padding:12px 0;border-top:1px solid #cfa9c6;font-weight:600}.diz span{display:block;font-weight:400}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:36px}
 .list div{border-top:2px solid var(--ink);padding:18px 0 30px}
 .list strong{display:block;font:700 40px/1.1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--blue);margin-bottom:6px}
@@ -63,11 +69,11 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <body>
 
 <header class="band stage hero"><div class="in">
-<nav><b>Orfeu</b><a href="#duvidas">Dúvidas</a></nav>
+<nav><b>Orfeu</b><a href="#como">Como ele ouve</a></nav>
 <div class="two">
 <div style="padding-bottom:clamp(8px,5vw,72px)">
-<h1>Saiba qual nota saiu desafinada, e como consertar</h1>
-<p class="lead">O Orfeu é um app de treino de violino em português. Você escolhe a música, grava um trecho e vê a sua afinação e o seu ritmo, nota por nota.</p>
+<h1>Ele ouve você tocar e corrige na hora</h1>
+<p class="lead">Enquanto você toca, o Orfeu escuta pelo microfone e avisa se a nota saiu baixa ou alta. Depois ele confere o seu ritmo e diz o que errou, em qual compasso e como acertar.</p>
 <a class="btn" href="/orfeu-app/">Testar 3 dias grátis</a>
 <p class="small">Sem cartão. Você entra com nome, WhatsApp e e-mail, e abre direto no navegador.</p>
 </div>
@@ -85,6 +91,23 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <p style="padding:12px 20px 16px;font:15px Figtree,sans-serif;color:#f0dcea">Exemplo de tela da nova versão</p>
 </div></div></div></header>
 
+<section class="band white" id="como"><div class="in">
+<h2>Um metrônomo só marca o tempo. O Orfeu escuta você.</h2>
+<div class="passos">
+<div class="passo forte"><h3>Enquanto você toca</h3><p>Ele acompanha cada nota pelo microfone. Saiu baixa ou alta? Ele avisa ali mesmo e espera você acertar para seguir à próxima.</p>
+<svg viewBox="0 0 400 190" role="img" aria-label="Exemplo: o Sol começa baixo, o aluno sobe o dedo e a nota chega à faixa afinada">
+<rect y="62" width="400" height="44" fill="#6f2479"/><text x="14" y="90" font-size="17" font-weight="700" fill="#fff3ea">Afinado</text>
+<path d="M14 176C60 168 84 184 120 174S190 172 222 140 250 86 282 84 340 88 388 83" fill="none" stroke="#ffc27a" stroke-width="8" stroke-linecap="round"/>
+<text x="14" y="134" font-size="18" font-weight="700" fill="#ff8f6b">Baixo. Suba um fio.</text><text x="276" y="46" font-size="21" font-weight="700" fill="#ffc27a">Agora sim!</text></svg></div>
+<div class="passo"><h3>Quando você termina</h3><p>Você grava o trecho e ele compara com a partitura, no tempo e na afinação. O resultado vem em frases, com o lugar exato.</p>
+<svg viewBox="0 0 400 104" role="img" aria-label="Exemplo de ritmo: oito notas, três delas tocadas antes da hora">
+<path d="M26 22V82M76 22V82M126 22V82M176 22V82M226 22V82M276 22V82M326 22V82M376 22V82" stroke="#2b1030" stroke-width="2"/>
+<g fill="#6f2479"><circle cx="26" cy="52" r="11"/><circle cx="77" cy="52" r="11"/><circle cx="125" cy="52" r="11"/><circle cx="177" cy="52" r="11"/><circle cx="376" cy="52" r="11"/></g>
+<g fill="#b23a0a"><circle cx="208" cy="52" r="11"/><circle cx="255" cy="52" r="11"/><circle cx="306" cy="52" r="11"/></g>
+<text x="257" y="102" text-anchor="middle" font-size="17" font-weight="700" fill="#b23a0a">aqui você correu</text></svg>
+<ul class="diz"><li>Você adiantou 3 notas, a maior parte no compasso 2.<span>Conte em voz alta a subdivisão ali.</span></li><li>Seu 3º dedo está baixo quase sempre.<span>Leve a ponta um tiquinho em direção ao cavalete.</span></li></ul></div>
+</div><p style="margin-top:16px;font-size:15px">Exemplos do tipo de retorno que o app dá.</p></div></section>
+
 <section class="band sky"><div class="in two">
 <div><h2>A partitura mostra onde repetir</h2>
 <p style="margin-top:16px;max-width:34em">Roxo é nota afinada. Laranja é a que precisa de atenção. Em vez de tocar a música inteira de novo, você volta só ao compasso que falhou.</p>
@@ -92,11 +115,11 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <div class="score"><svg id="pauta" viewBox="0 0 440 120" role="group" aria-label="Começo da Ode à Alegria, com nove notas para ouvir"></svg><div id="dica" aria-live="polite"></div></div>
 </div></section>
 
-<section class="band white"><div class="in">
-<h2>O que vem no Orfeu</h2>
+<section class="band" style="background:var(--warm)"><div class="in">
+<h2>E ainda vem com</h2>
 <div class="list">
 <div><strong id="n-mus">1.691</strong><h3>músicas para escolher</h3><p>De domínio público ou de licença aberta: clássicos, canções, concertos e folclore.</p></div>
-<div><strong>34</strong><h3>aulas em português</h3><p>Doze delas só para fazer as pazes com o metrônomo.</p></div>
+<div><strong>34</strong><h3>aulas em português</h3><p>De afinação, ritmo, arco, posições e leitura, para ler e praticar no violino.</p></div>
 <div><strong>10 a 90 min</strong><h3>um programa para o tempo que você tem</h3><p>Aquecimento, escala, estudo e música. Perdeu um dia? Nada acumula.</p></div>
 <div><strong>Kayser</strong><h3>e outros métodos clássicos</h3><p>Wohlfahrt, Ševčík, Schradieck, Kreutzer e mais, escolhidos de acordo com a sua música.</p></div>
 <div><strong>Trecho a trecho</strong><h3>para decorar</h3><p>As notas vão sumindo da folha enquanto você aprende.</p></div>
@@ -107,7 +130,9 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <div><h2>Feito por quem também estuda</h2>
 <p class="lead">Sou Jeff, violinista e professor de violino em Caruaru, Pernambuco. Passei anos fugindo do metrônomo. O Orfeu nasceu para resolver o meu próprio treino.</p></div>
 <div id="duvidas"><h2 style="font-size:28px;margin-bottom:14px">Dúvidas</h2>
-<details open><summary>Já está à venda?</summary><p>Está no lançamento. Você usa 3 dias de graça e, se gostar, me chama no WhatsApp para continuar.</p></details>
+<details open><summary>Ele ouve mesmo em tempo real?</summary><p>Ouve. No treino ao vivo, ele confere a afinação de cada nota enquanto você toca. O ritmo é conferido logo depois, quando você grava o trecho. Precisa liberar o microfone do aparelho.</p></details>
+<details><summary>Não é só um metrônomo?</summary><p>Não. O metrônomo está lá dentro, mas ele só marca o tempo. O Orfeu escuta o que você tocou, compara com a partitura e diz o que consertar.</p></details>
+<details><summary>Já está à venda?</summary><p>Está no lançamento. Você usa 3 dias de graça e, se gostar, me chama no WhatsApp para continuar.</p></details>
 <details><summary>Quanto vai custar?</summary><p>O teste de 3 dias é grátis e não pede cartão. Para continuar, são R$ 29,90 por mês, pagos por Pix. Nada é cobrado sozinho.</p></details>
 <details><summary>Você também dá aula?</summary><p>Dou. O pacote de 4 aulas online, de uma hora cada, sai por R$ 200 e vem com 30 dias de Orfeu de bônus. Em Caruaru também dou aula presencial, com taxa de deslocamento.</p></details>
 <details><summary>Substitui o professor?</summary><p>Não. Ele ajuda nos dias entre uma aula e outra, quando não tem ninguém ouvindo você.</p></details>
