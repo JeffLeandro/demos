@@ -5,7 +5,7 @@ create table if not exists public.orfeu_leads (
   aceita_mensagens boolean not null default false, aceitou_em timestamptz, criado_em timestamptz not null default now(),
   teste_ate timestamptz not null default now() + interval '3 days', pago_ate timestamptz, visto_em timestamptz not null default now(), nao_contatar boolean not null default false);
 create table if not exists public.orfeu_sessoes (chave text primary key, lead uuid not null references public.orfeu_leads(id) on delete cascade, criada_em timestamptz not null default now());
-create table if not exists public.orfeu_codigos (codigo text primary key, dias int not null default 31, lead uuid references public.orfeu_leads(id) on delete set null, usado_em timestamptz);
+create table if not exists public.orfeu_codigos (codigo text primary key, dias int not null default 30, lead uuid references public.orfeu_leads(id) on delete set null, usado_em timestamptz);
 alter table public.orfeu_leads enable row level security; alter table public.orfeu_sessoes enable row level security; alter table public.orfeu_codigos enable row level security;
 revoke all on public.orfeu_leads, public.orfeu_sessoes, public.orfeu_codigos from anon, authenticated;
 
