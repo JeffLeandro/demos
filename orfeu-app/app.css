@@ -277,3 +277,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .pauta{fill:var(--tinta);color:var(--tinta)}
 .vivo .bt.forte{background:var(--destaque);border-color:var(--destaque);color:var(--sd)}
 [data-visual=coxia] .pauta .ok,[data-visual=coxia] .leg .ok,[data-visual=coxia] .por .ok{color:#6fd39b;fill:#6fd39b}[data-visual=coxia] .pauta .baixa,[data-visual=coxia] .leg .baixa,[data-visual=coxia] .por .baixa{color:#86b6ff;fill:#86b6ff}[data-visual=coxia] .pauta .alta,[data-visual=coxia] .leg .alta,[data-visual=coxia] .por .alta{color:#ffad7a;fill:#ffad7a}[data-visual=coxia] .pauta .errada,[data-visual=coxia] .leg .errada{color:#ff8a8a;fill:#ff8a8a}
+.marca1{display:flex;gap:12px;align-items:flex-start;margin:14px 0 18px}.marca1 input{appearance:auto;-webkit-appearance:auto;flex:none;width:24px;height:24px;accent-color:var(--acao)}#cerr{color:#b3122e;font-weight:700;min-height:1.5em}[data-visual=coxia] #cerr{color:#ff9a9a}

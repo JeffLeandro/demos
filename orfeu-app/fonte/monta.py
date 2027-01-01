@@ -15,7 +15,7 @@ js=troca(js,"['treino', 'Treino'],","['treino', 'Treino'], ['aovivo', 'Ao vivo']
 js=troca(js,"['progresso', 'Progresso']], PAI = {","['progresso', 'Progresso'], ['escola', 'Professores'], ['visual', 'Visual'], ['acesso', 'Seu acesso'], ['mais', 'Mais']], PAI = {")
 js=troca(js,"O.rota = rota;","O.rota = rota; O.nav = function () { nav((location.hash.slice(1).split('/')[0]) || 'hoje'); }; O.indice = indice; O.pega = pega; O.carrega = carrega; O.copia = copia;")
 js=troca(js,"O.abreDados(); O.simbolos();","O.abreDados(); O.aoAbrir(); O.simbolos();")
-js=troca(js,"function primeira() { var id","function primeira() { if (/^#(aovivo|visual|escola|mais)/.test(location.hash) || O.D.cfg.visual === 'cordas') { rota(); return; } var id")
+js=troca(js,"function primeira() { var id","function primeira() { if (!O.le('conta') && window.ORFEU_BANCO || /^#(aovivo|visual|escola|mais)/.test(location.hash) || O.D.cfg.visual === 'cordas') { rota(); return; } var id")
 # a colecao sem licenca clara para venda fica fora: creditos sem ela
 js,n=re.subn(r"<li>Músicas achadas pela busca na internet:.*?</li>","<li>Músicas achadas pela busca na internet: Wikimedia Commons. A origem e a licença ficam na ficha de cada uma.</li>",js); assert n==1
 js,n=re.subn(r"<li>Csárdás, Humoresque.*?</li>","",js); assert n==1
