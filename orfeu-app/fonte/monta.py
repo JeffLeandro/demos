@@ -19,7 +19,7 @@ js=troca(js,"function primeira() { var id","function primeira() { if (!O.le('con
 # a colecao sem licenca clara para venda fica fora: creditos sem ela
 js,n=re.subn(r"<li>Músicas achadas pela busca na internet:.*?</li>","<li>Músicas achadas pela busca na internet: Wikimedia Commons. A origem e a licença ficam na ficha de cada uma.</li>",js); assert n==1
 js,n=re.subn(r"<li>Csárdás, Humoresque.*?</li>","",js); assert n==1
-js,n=re.subn(r"<li>Letras: League Gothic.*?</li>","<li>Letras: Bricolage Grotesque, Besley, Figtree e Rubik, SIL OFL 1.1.</li>",js); assert n==1
+js,n=re.subn(r"<li>Letras: League Gothic.*?</li>","<li>Letras: Bricolage Grotesque, Figtree e Rubik, SIL OFL 1.1.</li>",js); assert n==1
 js+='\n'+le(R+'novo.js')+'\nO.inicia();\n'
 open('/tmp/orfeu_app.js','w',encoding='utf-8').write(js)
 ts=os.environ.get('TERSER'); ts=['node',ts] if ts else ['npx','--yes','terser']

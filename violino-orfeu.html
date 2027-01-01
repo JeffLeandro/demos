@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Orfeu para violino</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Music&display=swap">
 <meta name="description" content="App de treino de violino em português: escolha a música, grave um trecho e veja sua afinação e seu ritmo, nota por nota.">
 <link rel="canonical" href="https://demos-jeff.vercel.app/violino-orfeu">
 <meta property="og:title" content="Orfeu para violino">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <style>
-:root{color-scheme:light;--plum:#35123a;--plum2:#512057;--apricot:#ffc27a;--coral:#ff8f6b;--warm:#fff3ea;--ink:#13203f;--blue:#1f3fc4;--sky:#c9dcf2;--rust:#b23a0a}
+:root{color-scheme:light;--plum:#35123a;--plum2:#512057;--apricot:#ffc27a;--coral:#ff8f6b;--warm:#fff3ea;--ink:#2b1030;--blue:#6f2479;--sky:#f3e3ec;--rust:#b23a0a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:24px}
@@ -22,7 +22,7 @@ html{scroll-padding-top:24px}
 h1,h2,h3,p{margin:0}
 h1,.stage h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(36px,5.4vw,52px);line-height:1.04}
-h2{font:700 clamp(28px,4vw,42px)/1.1 Besley,Georgia,serif;text-wrap:balance}
+h2{font:700 clamp(28px,4vw,42px)/1.1 'Bricolage Grotesque',system-ui,sans-serif;text-wrap:balance}
 h3{font-size:19px;line-height:1.3}
 .stage{background:var(--plum);color:var(--warm)}
 .hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:0}
@@ -45,11 +45,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .score g[role=button]{cursor:pointer}
 .score g[role=button]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #dica{margin-top:12px;padding:0 8px;min-height:4.7em}
-#dica b{display:block;font:700 21px/1.3 Besley,Georgia,serif}
+#dica b{display:block;font:700 21px/1.3 'Bricolage Grotesque',system-ui,sans-serif}
 .white{background:#fff}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:36px}
 .list div{border-top:2px solid var(--ink);padding:18px 0 30px}
-.list strong{display:block;font:700 40px/1.1 Besley,Georgia,serif;color:var(--blue);margin-bottom:6px}
+.list strong{display:block;font:700 40px/1.1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--blue);margin-bottom:6px}
 details{border-top:1px solid #7d4b83;padding:6px 0}
 summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:18px}
 details p{padding:0 0 16px;max-width:62ch;color:#f0dcea}
@@ -87,7 +87,7 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 
 <section class="band sky"><div class="in two">
 <div><h2>A partitura mostra onde repetir</h2>
-<p style="margin-top:16px;max-width:34em">Azul é nota afinada. Laranja é a que precisa de atenção. Em vez de tocar a música inteira de novo, você volta só ao compasso que falhou.</p>
+<p style="margin-top:16px;max-width:34em">Roxo é nota afinada. Laranja é a que precisa de atenção. Em vez de tocar a música inteira de novo, você volta só ao compasso que falhou.</p>
 <p style="margin-top:14px;font-weight:600">Experimente: toque em uma nota para ouvir.</p></div>
 <div class="score"><svg id="pauta" viewBox="0 0 440 120" role="group" aria-label="Começo da Ode à Alegria, com nove notas para ouvir"></svg><div id="dica" aria-live="polite"></div></div>
 </div></section>
@@ -125,8 +125,8 @@ document.querySelectorAll('[data-wa]').forEach(a=>a.href+='?text='+msg);
 // nota, frequência, altura na pauta (y), afinada?
 const N=[['Fá♯',369.99,80],['Fá♯',369.99,80],['Sol',392,75],['Lá',440,70],['Lá',448,70,1],['Sol',392,75],['Fá♯',369.99,80],['Mi',329.63,85],['Ré',293.66,90]];
 const s=document.getElementById('pauta'),d=document.getElementById('dica');
-s.innerHTML='<path d="M10 45H430M10 55H430M10 65H430M10 75H430M10 85H430M238 45V85M430 45V85" stroke="#13203f" stroke-width="1.1"/><text x="12" y="85" font-size="40" font-family="Noto Music" fill="#13203f">𝄞</text><g font-family="Noto Music" font-size="24" fill="#13203f"><text x="40" y="53">♯</text><text x="50" y="68">♯</text></g>'+
-N.map((n,i)=>{const x=82+i*41,c=n[3]?'#b23a0a':'#1f3fc4';return `<g role="button" tabindex="0" data-i="${i}" aria-label="${n[0]}, ${n[3]?'alta':'afinada'}"><rect x="${x-20}" y="25" width="40" height="85" fill="transparent"/>${n[3]?`<circle cx="${x}" cy="${n[2]}" r="14" fill="#ffe9dc" stroke="${c}" stroke-width="2"/>`:''}<ellipse cx="${x}" cy="${n[2]}" rx="6.4" ry="4.6" fill="${c}"/><path d="M${x+5.6} ${n[2]-1}v-31" stroke="${c}" stroke-width="1.7"/></g>`}).join('');
+s.innerHTML='<path d="M10 45H430M10 55H430M10 65H430M10 75H430M10 85H430M238 45V85M430 45V85" stroke="#2b1030" stroke-width="1.1"/><text x="12" y="85" font-size="40" font-family="Noto Music" fill="#2b1030">𝄞</text><g font-family="Noto Music" font-size="24" fill="#2b1030"><text x="40" y="53">♯</text><text x="50" y="68">♯</text></g>'+
+N.map((n,i)=>{const x=82+i*41,c=n[3]?'#b23a0a':'#6f2479';return `<g role="button" tabindex="0" data-i="${i}" aria-label="${n[0]}, ${n[3]?'alta':'afinada'}"><rect x="${x-20}" y="25" width="40" height="85" fill="transparent"/>${n[3]?`<circle cx="${x}" cy="${n[2]}" r="14" fill="#ffe9dc" stroke="${c}" stroke-width="2"/>`:''}<ellipse cx="${x}" cy="${n[2]}" rx="6.4" ry="4.6" fill="${c}"/><path d="M${x+5.6} ${n[2]-1}v-31" stroke="${c}" stroke-width="1.7"/></g>`}).join('');
 let ac;
 const fala=n=>{d.replaceChildren();const b=document.createElement('b');b.textContent=n[3]?'Este Lá saiu alto':n[0]+' afinado';d.append(b,n[3]?'Compare com a corda Lá solta: as duas precisam soar iguais.':'Pode seguir para a próxima.')};
 const toca=i=>{const n=N[i];fala(n);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter(),o=ac.createOscillator();o.type='sawtooth';o.frequency.value=n[1];f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.09);g.gain.setValueAtTime(.13,t+.5);g.gain.linearRampToValueAtTime(0,t+.85);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.9)}catch(e){}};
