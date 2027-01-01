@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Orfeu para violino</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Music&display=swap">
+<meta name="description" content="App de treino de violino em português: escolha a música, grave um trecho e veja sua afinação e seu ritmo, nota por nota.">
+<link rel="canonical" href="https://demos-jeff.vercel.app/violino-orfeu">
+<meta property="og:title" content="Orfeu para violino">
+<meta property="og:description" content="App de treino de violino em português: escolha a música, grave um trecho e veja sua afinação e seu ritmo, nota por nota.">
+<meta property="og:url" content="https://demos-jeff.vercel.app/violino-orfeu">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<style>
+:root{color-scheme:light;--plum:#35123a;--plum2:#512057;--apricot:#ffc27a;--coral:#ff8f6b;--warm:#fff3ea;--ink:#13203f;--blue:#1f3fc4;--sky:#c9dcf2;--rust:#b23a0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px}
+.band{padding-block:clamp(44px,7vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,.stage h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.04}
+h2{font:700 clamp(28px,4vw,42px)/1.1 Besley,Georgia,serif;text-wrap:balance}
+h3{font-size:19px;line-height:1.3}
+.stage{background:var(--plum);color:var(--warm)}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:0}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,5vw,56px)}
+nav b{font:800 26px 'Bricolage Grotesque',system-ui,sans-serif}
+nav a{color:var(--warm);min-height:44px;display:flex;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:19px;margin:20px 0 28px;max-width:34em;color:#f0dcea}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border-radius:28px;background:var(--apricot);color:var(--plum);font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:#ffd3a0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.small{font-size:15px;margin-top:14px;color:#dcb9d6}
+.phone{background:#451a4b;border-radius:34px 34px 0 0;border:8px solid #1e0822;border-bottom:0;width:min(100%,390px);margin:0 auto;padding:24px 0 0;overflow:hidden;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.phone>div{padding-inline:20px}
+.note{font-size:clamp(92px,13vw,128px);line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--apricot)}
+.phone svg{display:block;width:100%;height:auto;margin-top:12px}
+.sky{background:var(--sky)}
+.score{background:#fff;border-radius:14px;padding:22px 14px 18px}
+.score svg{display:block;width:100%;height:auto}
+.score g[role=button]{cursor:pointer}
+.score g[role=button]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#dica{margin-top:12px;padding:0 8px;min-height:4.7em}
+#dica b{display:block;font:700 21px/1.3 Besley,Georgia,serif}
+.white{background:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:36px}
+.list div{border-top:2px solid var(--ink);padding:18px 0 30px}
+.list strong{display:block;font:700 40px/1.1 Besley,Georgia,serif;color:var(--blue);margin-bottom:6px}
+details{border-top:1px solid #7d4b83;padding:6px 0}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:18px}
+details p{padding:0 0 16px;max-width:62ch;color:#f0dcea}
+.end{background:var(--apricot);color:var(--plum)}
+.end h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800}
+.end .btn{background:var(--plum);color:var(--warm);margin-top:26px}
+.end p{margin-top:14px;max-width:56ch}
+footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
+</style>
+</head>
+<body>
+
+<header class="band stage hero"><div class="in">
+<nav><b>Orfeu</b><a href="#duvidas">Dúvidas</a></nav>
+<div class="two">
+<div style="padding-bottom:clamp(8px,5vw,72px)">
+<h1>Saiba qual nota saiu desafinada, e como consertar</h1>
+<p class="lead">O Orfeu é um app de treino de violino em português. Você escolhe a música, grava um trecho e vê a sua afinação e o seu ritmo, nota por nota.</p>
+<a class="btn" data-wa href="https://wa.me/5581991425631">Entrar na lista para testar</a>
+<p class="small">Entrar na lista é grátis. Abre uma conversa no WhatsApp.</p>
+</div>
+<div class="phone">
+<div><div style="font-size:18px;font-weight:600">Ode à Alegria</div><div style="font-size:15px;color:#dcb9d6">Compassos 1 e 2</div></div>
+<div style="padding-top:16px"><div class="note">Sol</div><p style="font-size:20px;line-height:1.3;font-weight:600;margin-top:10px">Um pouco baixo. Suba o terceiro dedo um fio.</p></div>
+<svg viewBox="0 0 390 250" role="img" aria-label="Linha da afinação passando sobre as notas da música">
+<path d="M0 48H390M0 126H390M0 204H390" stroke="#6b3571" stroke-width="1.5"/>
+<g fill="#8d5a92"><rect x="62" y="188" width="52" height="32" rx="16"/><rect x="120" y="188" width="52" height="32" rx="16"/><rect x="178" y="110" width="52" height="32" rx="16"/><rect x="236" y="32" width="52" height="32" rx="16"/><rect x="294" y="32" width="52" height="32" rx="16"/><rect x="352" y="110" width="52" height="32" rx="16"/></g>
+<path d="M64 208c5-6 9 2 14-3s8-5 13 0 8 4 12-1 7 1 11 0c4 0 6 3 10 1s8-6 13-1 8 3 13-1 8 2 13 1c9-2 8-52 17-62" fill="none" stroke="#ffc27a" stroke-width="7" stroke-linecap="round"/>
+<path d="M180 142c5-3 8 5 13 2s8-5 13 0" fill="none" stroke="#ff8f6b" stroke-width="7" stroke-linecap="round"/>
+<path d="M208 6V250" stroke="#fff3ea" stroke-width="2"/><circle cx="208" cy="144" r="13" fill="#fff3ea"/><circle cx="208" cy="144" r="6" fill="#ff8f6b"/>
+<g fill="#f0d5ea" font-size="16" font-weight="600"><text x="16" y="38">Lá</text><text x="16" y="116">Sol</text><text x="16" y="194">Fá♯</text></g>
+</svg>
+<p style="padding:12px 20px 16px;font:15px Figtree,sans-serif;color:#f0dcea">Exemplo de tela da nova versão</p>
+</div></div></div></header>
+
+<section class="band sky"><div class="in two">
+<div><h2>A partitura mostra onde repetir</h2>
+<p style="margin-top:16px;max-width:34em">Azul é nota afinada. Laranja é a que precisa de atenção. Em vez de tocar a música inteira de novo, você volta só ao compasso que falhou.</p>
+<p style="margin-top:14px;font-weight:600">Experimente: toque em uma nota para ouvir.</p></div>
+<div class="score"><svg id="pauta" viewBox="0 0 440 120" role="group" aria-label="Começo da Ode à Alegria, com nove notas para ouvir"></svg><div id="dica" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band white"><div class="in">
+<h2>O que vem no Orfeu</h2>
+<div class="list">
+<div><strong id="n-mus">1.823</strong><h3>músicas para escolher</h3><p>De domínio público ou de licença aberta: clássicos, canções, concertos e folclore.</p></div>
+<div><strong>34</strong><h3>aulas em português</h3><p>Doze delas só para fazer as pazes com o metrônomo.</p></div>
+<div><strong>10 a 90 min</strong><h3>um programa para o tempo que você tem</h3><p>Aquecimento, escala, estudo e música. Perdeu um dia? Nada acumula.</p></div>
+<div><strong>Kayser</strong><h3>e outros métodos clássicos</h3><p>Wohlfahrt, Ševčík, Schradieck, Kreutzer e mais, escolhidos de acordo com a sua música.</p></div>
+<div><strong>Trecho a trecho</strong><h3>para decorar</h3><p>As notas vão sumindo da folha enquanto você aprende.</p></div>
+<div><strong>Sem loja</strong><h3>abre no navegador</h3><p>Funciona em celular, tablet e computador, sem baixar de loja de aplicativos.</p></div>
+</div></div></section>
+
+<section class="band stage"><div class="in two" style="align-items:start">
+<div><h2>Feito por quem também estuda</h2>
+<p class="lead">Sou Jeff, violinista e professor de violino em Caruaru, Pernambuco. Passei anos fugindo do metrônomo. O Orfeu nasceu para resolver o meu próprio treino.</p></div>
+<div id="duvidas"><h2 style="font-size:28px;margin-bottom:14px">Dúvidas</h2>
+<details open><summary>Já está à venda?</summary><p>Ainda não. Estou preparando a versão comercial. Quem está na lista é chamado primeiro para testar.</p></details>
+<details><summary>Quanto vai custar?</summary><p>O preço ainda não foi definido. Você vai saber o valor antes de decidir qualquer coisa.</p></details>
+<details><summary>Substitui o professor?</summary><p>Não. Ele ajuda nos dias entre uma aula e outra, quando não tem ninguém ouvindo você.</p></details>
+<details><summary>Serve para iniciante?</summary><p>Ajuda se você já segura o violino e tira as primeiras notas. Postura e arco precisam de alguém olhando.</p></details>
+</div></div></section>
+
+<section class="band end"><div class="in"><h2>Quer testar primeiro?</h2><p>Me chame no WhatsApp e conte há quanto tempo você toca e qual música está estudando.</p><a class="btn" data-wa href="https://wa.me/5581991425631">Entrar na lista para testar</a><p>WhatsApp: (81) 99142-5631</p></div></section>
+
+<footer class="band stage" style="padding-block:28px"><div class="in">Orfeu, por Jeff Leandro. As partituras vêm de projetos abertos, como OpenScore e Mutopia, e cada música traz o crédito da sua fonte.</div></footer>
+
+<script>{
+const msg=encodeURIComponent('Oi, Jeff! Vi a página do Orfeu e quero entrar na lista para testar.');
+document.querySelectorAll('[data-wa]').forEach(a=>a.href+='?text='+msg);
+// nota, frequência, altura na pauta (y), afinada?
+const N=[['Fá♯',369.99,80],['Fá♯',369.99,80],['Sol',392,75],['Lá',440,70],['Lá',448,70,1],['Sol',392,75],['Fá♯',369.99,80],['Mi',329.63,85],['Ré',293.66,90]];
+const s=document.getElementById('pauta'),d=document.getElementById('dica');
+s.innerHTML='<path d="M10 45H430M10 55H430M10 65H430M10 75H430M10 85H430M238 45V85M430 45V85" stroke="#13203f" stroke-width="1.1"/><text x="12" y="85" font-size="40" font-family="Noto Music" fill="#13203f">𝄞</text><g font-family="Noto Music" font-size="24" fill="#13203f"><text x="40" y="53">♯</text><text x="50" y="68">♯</text></g>'+
+N.map((n,i)=>{const x=82+i*41,c=n[3]?'#b23a0a':'#1f3fc4';return `<g role="button" tabindex="0" data-i="${i}" aria-label="${n[0]}, ${n[3]?'alta':'afinada'}"><rect x="${x-20}" y="25" width="40" height="85" fill="transparent"/>${n[3]?`<circle cx="${x}" cy="${n[2]}" r="14" fill="#ffe9dc" stroke="${c}" stroke-width="2"/>`:''}<ellipse cx="${x}" cy="${n[2]}" rx="6.4" ry="4.6" fill="${c}"/><path d="M${x+5.6} ${n[2]-1}v-31" stroke="${c}" stroke-width="1.7"/></g>`}).join('');
+let ac;
+const fala=n=>{d.replaceChildren();const b=document.createElement('b');b.textContent=n[3]?'Este Lá saiu alto':n[0]+' afinado';d.append(b,n[3]?'Compare com a corda Lá solta: as duas precisam soar iguais.':'Pode seguir para a próxima.')};
+const toca=i=>{const n=N[i];fala(n);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter(),o=ac.createOscillator();o.type='sawtooth';o.frequency.value=n[1];f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.09);g.gain.setValueAtTime(.13,t+.5);g.gain.linearRampToValueAtTime(0,t+.85);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.9)}catch(e){}};
+s.addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)toca(+g.dataset.i)});
+s.addEventListener('keydown',e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(+g.dataset.i)}});
+fala(N[4]);
+}</script>
+</body>
+</html>
