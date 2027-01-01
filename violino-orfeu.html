@@ -36,7 +36,8 @@ nav a{color:var(--warm);min-height:44px;display:flex;align-items:center}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .small{font-size:15px;margin-top:14px;color:#dcb9d6}
 .phone{background:#451a4b;border-radius:34px 34px 0 0;border:8px solid #1e0822;border-bottom:0;width:min(100%,390px);margin:0 auto;padding:24px 0 0;overflow:hidden;font-family:'Bricolage Grotesque',system-ui,sans-serif}
-.hero .phone{align-self:end}
+.hero{padding-bottom:clamp(32px,5vw,64px)!important}.tela{width:min(100%,330px);margin:0 auto}.tela video{display:block;width:100%;height:auto;border-radius:38px;border:9px solid #1e0822;background:#35123a}.tela p{margin-top:14px;text-align:center;color:#f0dcea;font-size:16px}
+.eu{display:block;width:100%;max-width:460px;height:auto;border-radius:22px;margin-top:22px}
 .phone>div{padding-inline:20px}
 .note{font-size:clamp(92px,13vw,128px);line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--apricot)}
 .phone svg{display:block;width:100%;height:auto;margin-top:12px}
@@ -85,19 +86,8 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <a class="btn" href="/orfeu-app/">Testar 3 dias grátis</a>
 <p class="small">Sem cartão. Você entra com nome, WhatsApp e e-mail, e abre direto no navegador.</p>
 </div>
-<div class="phone">
-<div><div style="font-size:18px;font-weight:600">Ode à Alegria</div><div style="font-size:15px;color:#dcb9d6">Compassos 1 e 2</div></div>
-<div style="padding-top:16px"><div class="note">Sol</div><p style="font-size:20px;line-height:1.3;font-weight:600;margin-top:10px">Um pouco baixo. Suba o terceiro dedo um fio.</p></div>
-<svg viewBox="0 0 390 250" role="img" aria-label="Linha da afinação passando sobre as notas da música">
-<path d="M0 48H390M0 126H390M0 204H390" stroke="#6b3571" stroke-width="1.5"/>
-<g fill="#8d5a92"><rect x="62" y="188" width="52" height="32" rx="16"/><rect x="120" y="188" width="52" height="32" rx="16"/><rect x="178" y="110" width="52" height="32" rx="16"/><rect x="236" y="32" width="52" height="32" rx="16"/><rect x="294" y="32" width="52" height="32" rx="16"/><rect x="352" y="110" width="52" height="32" rx="16"/></g>
-<path d="M64 208c5-6 9 2 14-3s8-5 13 0 8 4 12-1 7 1 11 0c4 0 6 3 10 1s8-6 13-1 8 3 13-1 8 2 13 1c9-2 8-52 17-62" fill="none" stroke="#ffc27a" stroke-width="7" stroke-linecap="round"/>
-<path d="M180 142c5-3 8 5 13 2s8-5 13 0" fill="none" stroke="#ff8f6b" stroke-width="7" stroke-linecap="round"/>
-<path d="M208 6V250" stroke="#fff3ea" stroke-width="2"/><circle cx="208" cy="144" r="13" fill="#fff3ea"/><circle cx="208" cy="144" r="6" fill="#ff8f6b"/>
-<g fill="#f0d5ea" font-size="16" font-weight="600"><text x="16" y="38">Lá</text><text x="16" y="116">Sol</text><text x="16" y="194">Fá♯</text></g>
-</svg>
-<p style="padding:12px 20px 16px;font:15px Figtree,sans-serif;color:#f0dcea">Exemplo de tela</p>
-</div></div></div></header>
+<div class="tela"><video src="/img/orfeu-ao-vivo.mp4" poster="/img/orfeu-ao-vivo.jpg" width="540" height="1080" autoplay muted loop playsinline aria-label="Tela do Orfeu: as notas da Ode à Alegria passam, o app avisa Um pouco baixo, suba o dedo um fio, e a nota chega ao lugar"></video><p>O app de verdade, ouvindo a Ode à Alegria. Nota baixa? Ele avisa na hora.</p></div>
+</div></div></header>
 
 <section class="band white" id="como"><div class="in">
 <h2>Um metrônomo só marca o tempo. O Orfeu escuta você.</h2>
@@ -139,7 +129,7 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 
 <section class="band stage"><div class="in two" style="align-items:start">
 <div><h2>Feito por quem também estuda</h2>
-<p class="lead">Sou Jefferson Ferreira, violinista e professor de violino em Caruaru, Pernambuco. Quem estuda sozinho quase nunca sabe qual nota errou. Fiz o Orfeu para dizer isso na hora.</p></div>
+<p class="lead">Sou Jefferson Ferreira, violinista e professor de violino em Caruaru, Pernambuco. Quem estuda sozinho quase nunca sabe qual nota errou. Fiz o Orfeu para dizer isso na hora.</p><img class="eu" src="/img/jefferson-violino.jpg" width="800" height="930" loading="lazy" alt="Jefferson Ferreira tocando violino em um teatro"></div>
 <div id="duvidas"><h2 style="font-size:28px;margin-bottom:14px">Dúvidas</h2>
 <details open><summary>Ele ouve mesmo em tempo real?</summary><p>Ouve. No treino ao vivo, ele confere a afinação de cada nota enquanto você toca. O ritmo é conferido logo depois, quando você grava o trecho. Precisa liberar o microfone do aparelho.</p></details>
 <details><summary>Não é só um metrônomo?</summary><p>Não. O metrônomo está lá dentro, mas ele só marca o tempo. O Orfeu escuta o que você tocou, compara com a partitura e diz o que consertar.</p></details>
