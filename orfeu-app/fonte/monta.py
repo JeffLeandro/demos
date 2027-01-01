@@ -48,6 +48,8 @@ for p in glob.glob(S+'dados/p*.json'):
 q=json.loads(le(S+'dados/rede.json')); q['m']=[]; grava(S+'dados/rede.json',q)
 v=hashlib.md5(open(S+'app.js','rb').read()+open(S+'app.css','rb').read()).hexdigest()[:8]
 h=le(F+'pagina/index.html'); h=troca(h,' manifest="/orfeu/orfeu.appcache"',''); h=h.replace('/orfeu/orfeu.css','/orfeu-app/app.css').replace('/orfeu/orfeu.js','/orfeu-app/app.js').replace('/orfeu/','/orfeu-app/').replace('VERSAO',v).replace('#3c130d','#260b2a').replace('Orfeu, estante de violino','Orfeu, treino de violino').replace('Tire um print desta tela e mande para o Claude:','Recarregue a página. Se continuar, mande um print desta tela para o suporte:')
+# chave publica do Supabase: so alcanca as tres funcoes do cadastro
+h=troca(h,'<script id="orf"','<script>window.ORFEU_BANCO={url:"https://jgkffudzzxumsivmvhnr.supabase.co",chave:"sb_publishable_Hz6-e3TLoXThes0noG4APg_MmYDp7Ji"}</script>\n<script id="orf"')
 open(S+'index.html','w',encoding='utf-8').write(h)
 ic=[{'src':'/orfeu-app/icones/%d.png'%n,'sizes':'%dx%d'%(n,n),'type':'image/png'} for n in (192,512)]
 grava(S+'app.webmanifest',{'name':'Orfeu, treino de violino','short_name':'Orfeu','lang':'pt-BR','start_url':'/orfeu-app/','scope':'/orfeu-app/','display':'standalone','background_color':'#35123a','theme_color':'#260b2a','icons':ic})
