@@ -13,9 +13,9 @@ js=troca(js,"nav(q); window.scrollTo(0, 0);\n","nav(q); window.scrollTo(0, 0); i
 js=troca(js,"else if (q === 'creditos') creditos(); else hoje();","else if (q === 'creditos') creditos(); else if (O.rotas[q]) O.rotas[q](p); else hoje();")
 js=troca(js,"['treino', 'Treino'],","['treino', 'Treino'], ['aovivo', 'Ao vivo'],")
 js=troca(js,"['progresso', 'Progresso']], PAI = {","['progresso', 'Progresso'], ['escola', 'Professores'], ['visual', 'Visual'], ['acesso', 'Seu acesso'], ['mais', 'Mais']], PAI = {")
-js=troca(js,"O.rota = rota;","O.rota = rota; O.nav = function () { nav((location.hash.slice(1).split('/')[0]) || 'hoje'); }; O.indice = indice; O.pega = pega; O.carrega = carrega; O.copia = copia;")
+js=troca(js,"O.rota = rota;","O.rota = rota; O.nav = function () { nav((location.hash.slice(1).split('/')[0]) || 'hoje'); }; O.indice = indice; O.pega = pega; O.carrega = carrega; O.copia = copia; O.b64 = b64; O.db64 = db64;")
 js=troca(js,"O.abreDados(); O.simbolos();","O.abreDados(); O.aoAbrir(); O.simbolos();")
-js=troca(js,"function primeira() { var id","function primeira() { if (!O.le('conta') && window.ORFEU_BANCO || /^#(aovivo|visual|escola|mais)/.test(location.hash) || O.D.cfg.visual === 'cordas') { rota(); return; } var id")
+js=troca(js,"function primeira() { var id","function primeira() { if (!O.le('conta') && window.ORFEU_BANCO || /^#(aovivo|licao|visual|escola|mais)/.test(location.hash) || O.D.cfg.visual === 'cordas') { rota(); return; } var id")
 # a colecao sem licenca clara para venda fica fora: creditos sem ela
 js,n=re.subn(r"<li>Músicas achadas pela busca na internet:.*?</li>","<li>Músicas achadas pela busca na internet: Wikimedia Commons. A origem e a licença ficam na ficha de cada uma.</li>",js); assert n==1
 js,n=re.subn(r"<li>Csárdás, Humoresque.*?</li>","",js); assert n==1
@@ -46,6 +46,8 @@ I=json.loads(le(S+'dados/indice.json')); L=I['lic'].index('livre'); fora={x[0] f
 for p in glob.glob(S+'dados/p*.json'):
     d=json.loads(le(p)); grava(p,{k:v for k,v in d.items() if k not in fora})
 q=json.loads(le(S+'dados/rede.json')); q['m']=[]; grava(S+'dados/rede.json',q)
+import sys; sys.path.insert(0,R); import termos   # grave e agudo, no lugar de baixo e alto
+_a=termos.aplica(le(S+'app.js')); open(S+'app.js','w',encoding='utf-8').write(_a)
 v=hashlib.md5(open(S+'app.js','rb').read()+open(S+'app.css','rb').read()).hexdigest()[:8]
 h=le(F+'pagina/index.html'); h=troca(h,' manifest="/orfeu/orfeu.appcache"',''); h=h.replace('/orfeu/orfeu.css','/orfeu-app/app.css').replace('/orfeu/orfeu.js','/orfeu-app/app.js').replace('/orfeu/','/orfeu-app/').replace('VERSAO',v).replace('#3c130d','#260b2a').replace('Orfeu, estante de violino','Orfeu, treino de violino').replace('Tire um print desta tela e mande para o Claude:','Recarregue a página. Se continuar, mande um print desta tela para o suporte:')
 # chave publica do Supabase: so alcanca as tres funcoes do cadastro

@@ -83,7 +83,7 @@ function escuta(dt) {
   /* media curta: o vibrato balanca em volta da nota e nao conta como erro */ if (Math.abs(ct) < 120) { x.me = x.me === undefined || Math.abs(x.me - ct) > 60 ? ct : x.me + (ct - x.me) * Math.min(1, dt * 9); ct = x.me; }
   const tol = v.cri ? 35 : 24; if (!v.solto && v.seg < x.n.d * 60 / v.o.bpm * 0.6) return;
   if (Math.abs(ct) <= tol) { v.firme += dt; x.de.push(ct); if (v.firme > 0.11) certo(x); return; }
-  v.firme = 0; if (Math.abs(ct) <= 90) { x.erro = (x.erro || 0) + dt; x.lado = ct; if (x.erro > 0.3 && v.t - (v.ud || 0) > 0.35) { v.ud = v.t; $('vdiz').className = ct < 0 ? 'baixa' : 'alta'; $('vdiz').textContent = x.d.f === 0 ? `A corda ${O.CORDA[x.d.k]} está ${ct < 0 ? 'baixa' : 'alta'}. Confira a afinação.` : ct < 0 ? 'Um pouco baixo. Suba o dedo um fio.' : 'Um pouco alto. Desça o dedo um fio.'; } }
+  v.firme = 0; if (Math.abs(ct) <= 90) { x.erro = (x.erro || 0) + dt; x.lado = ct; if (x.erro > 0.3 && v.t - (v.ud || 0) > 0.35) { v.ud = v.t; $('vdiz').className = ct < 0 ? 'baixa' : 'alta'; $('vdiz').textContent = x.d.f === 0 ? `A corda ${O.CORDA[x.d.k]} está ${ct < 0 ? 'grave' : 'aguda'}. Confira a afinação.` : ct < 0 ? 'Um pouco grave. Suba o dedo um fio.' : 'Um pouco agudo. Desça o dedo um fio.'; } }
   else if (!(v.i && v.N[v.i - 1].n.ms.some(q => Math.abs(r.m - q) < 0.6))) { x.outra = (x.outra || 0) + dt; if (x.outra > 0.45 && v.t - (v.ud || 0) > 0.5) { v.ud = v.t; $('vdiz').className = ''; $('vdiz').textContent = `Ouvi ${O.nomeMidi(Math.round(r.m))}. Procure ${x.nome}.`; } }
 }
 function certo(x) { const v = V; x.ok = true; x.prim = !(x.erro > 0.3); v.seq = x.prim ? (v.seq || 0) + 1 : 0; v.mx = Math.max(v.mx, v.seq); const ant = v.N[v.i].n.m; v.firme = 0; v.seg = 0; v.i++; if (v.i >= v.N.length) { fim(); return; } v.solto = v.N[v.i].n.m !== ant; if (v.solto === false) v.rms = Math.max(v.rms, 0.01); mostra(v.seq > 2 && v.seq % 4 === 0 ? v.seq + ' seguidas! ' + dizDedo(v.N[v.i].d) : ''); }
@@ -91,7 +91,7 @@ function fim() {
   const v = V, o = v.o, n = v.N.length, p = v.N.filter(x => x.prim).length, q = p / n, es = q > 0.9 ? 3 : q > 0.65 ? 2 : 1, ruins = v.N.filter(x => !x.prim).slice(0, 4); v.fim = true; cancelAnimationFrame(v.raf);
   if (o.mus) { const t = O.D.estr || (O.D.estr = {}); t[o.mus] = Math.max(t[o.mus] || 0, es); } A.soma(Math.min(1800, Math.round((Date.now() - (v.ini || Date.now())) / 1000))); O.salva(); fechaMic(); document.body.classList.remove('v-vivo');
   const est = `<div class="estr" role="img" aria-label="${es} de 3 estrelas">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= es ? 'on' : ''}"><path d="M12 2l3 6.500 7 .9-5.200 4.900 1.400 7L12 17.800 5.800 21.300l1.400-7L2 9.400l7-.9z"/></svg>`).join('')}</div>`;
-  O.pinta(`<div class="est">${cab(q > 0.9 ? 'Que beleza!' : q > 0.65 ? 'Está quase!' : 'Chegou ao fim!', esc(o.P.t) + ', ' + esc(A.comps(o.a, o.b)), [o.volta, 'Voltar'])}<section class="folha fimv">${est}<div class="notas"><div><b class="g">${p} de ${n}</b><span>notas afinadas de primeira</span></div><div><b class="g">${v.mx}</b><span>${v.mx === 1 ? 'acerto seguido' : 'acertos seguidos'}</span></div></div>${ruins.length ? `<h2>Para olhar de novo</h2><ul>${ruins.map(x => `<li><b>${x.nome}</b>, ${esc(A.comps(x.n.c, x.n.c))}: ${x.lado < 0 ? 'começou baixo' : 'começou alto'}. ${dizDedo(x.d)}.</li>`).join('')}</ul>` : '<p>Nenhuma nota precisou de conserto.</p>'}<div class="acs"><button class="bt forte" data-a="vivodenovo">Tocar de novo</button>${o.mus ? `<a class="bt" href="#treino/${encodeURIComponent(o.mus)}/${o.a}-${o.b}">Gravar e conferir o ritmo</a>` : ''}</div></section></div>`, 'fimvivo'); O.ultimo = o; window.scrollTo(0, 0); V = null;
+  O.pinta(`<div class="est">${cab(q > 0.9 ? 'Que beleza!' : q > 0.65 ? 'Está quase!' : 'Chegou ao fim!', esc(o.P.t) + ', ' + esc(A.comps(o.a, o.b)), [o.volta, 'Voltar'])}<section class="folha fimv">${est}<div class="notas"><div><b class="g">${p} de ${n}</b><span>notas afinadas de primeira</span></div><div><b class="g">${v.mx}</b><span>${v.mx === 1 ? 'acerto seguido' : 'acertos seguidos'}</span></div></div>${ruins.length ? `<h2>Para olhar de novo</h2><ul>${ruins.map(x => `<li><b>${x.nome}</b>, ${esc(A.comps(x.n.c, x.n.c))}: ${x.lado < 0 ? 'começou grave' : 'começou agudo'}. ${dizDedo(x.d)}.</li>`).join('')}</ul>` : '<p>Nenhuma nota precisou de conserto.</p>'}<div class="acs"><button class="bt forte" data-a="vivodenovo">Tocar de novo</button>${o.mus ? `<a class="bt" href="#treino/${encodeURIComponent(o.mus)}/${o.a}-${o.b}">Gravar e conferir o ritmo</a>` : ''}</div></section></div>`, 'fimvivo'); O.ultimo = o; window.scrollTo(0, 0); V = null;
 }
 T.vivodenovo = () => aoVivo(O.ultimo);
 
@@ -139,7 +139,7 @@ function crianca() {
 /* ================= PROFESSOR ================= */
 const esco = { id: null, a: 0, b: 3, modo: 'palco' };
 function escola() {
-  const l = O.D.ord.filter(id => /^[a-z]/.test(id) && O.minha(id) && O.minha(id).src), id = esco.id && l.includes(esco.id) ? esco.id : (l.includes(O.D.atual) ? O.D.atual : l[0]); esco.id = id;
+  const l = O.D.ord.filter(id => /^[a-z]/.test(id) && O.minha(id) && (O.minha(id).src || id[0] === 'x' && !O.minha(id).fora)), id = esco.id && l.includes(esco.id) ? esco.id : (l.includes(O.D.atual) ? O.D.atual : l[0]); esco.id = id;
   if (!id) { O.pinta(cab('Para professores', '', ['#mais', 'Mais']) + '<section class="folha"><p>Escolha uma música da biblioteca primeiro.</p><a class="bt forte" href="#musicas">Ver as músicas</a></section>', 'escola'); return; }
   const P = O.partitura(id), n = P.ms.length; esco.a = Math.min(esco.a, n - 1); esco.b = Math.max(esco.a, Math.min(esco.b, n - 1));
   O.pinta(cab('Para professores', 'Monte a lição e mande o link. O aluno abre e toca.', ['#mais', 'Mais']) + `<section class="folha lic"><label class="cx" for="lmus">Música<select id="lmus">${l.map(k => `<option value="${esc(k)}"${k === id ? ' selected' : ''}>${esc(O.minha(k).t)}</option>`).join('')}</select></label><div class="dois"><label class="cx" for="lde">Do compasso<input id="lde" type="number" inputmode="numeric" min="1" max="${n}" value="${esco.a + 1}"></label><label class="cx" for="late">Até o compasso<input id="late" type="number" inputmode="numeric" min="1" max="${n}" value="${esco.b + 1}"></label></div><fieldset><legend>Como o aluno vê</legend><div class="seg">${[['palco', 'Palco'], ['cordas', 'Quatro cordas, para crianças']].map(m => `<button data-a="lmodo" data-v="${m[0]}" class="${esco.modo === m[0] ? 'on' : ''}" aria-pressed="${esco.modo === m[0]}">${m[1]}</button>`).join('')}</div></fieldset><div class="acs"><button class="bt forte" data-a="lcopia">Copiar o link da lição</button><a class="bt" id="lver" href="${liga()}">Ver como o aluno</a></div><p class="obs">A música tem ${n} compassos. O resultado fica no aparelho do aluno; peça para ele mostrar a tela final.</p></section>`, 'escola');
@@ -147,7 +147,14 @@ function escola() {
 const liga = () => `#aovivo/${encodeURIComponent(esco.id)}/${esco.a}-${esco.b}/${esco.modo}`;
 document.addEventListener('change', e => { const t = e.target; if (t.id === 'lmus') { esco.id = t.value; esco.a = 0; esco.b = 3; escola(); } else if (t.id === 'lde' || t.id === 'late') { const n = Math.max(1, Math.round(+t.value) || 1) - 1; if (t.id === 'lde') esco.a = n; else esco.b = n; escola(); } });
 T.lmodo = e => { esco.modo = e.getAttribute('data-v'); escola(); };
-T.lcopia = () => O.copia(location.href.split('#')[0] + liga(), 'Link da lição copiado.');
+// musica trazida pelo professor nao existe no aparelho do aluno: a partitura vai dentro do link
+const ligaAluno = () => { const m = O.minha(esco.id); return m.src ? liga() : `#licao/${O.b64(JSON.stringify({ t: m.t, c: m.c, tr: m.tr || 0, abc: O.le('m:' + esco.id) }))}/${esco.a}-${esco.b}/${esco.modo}`; };
+T.lcopia = () => O.copia(location.href.split('#')[0] + ligaAluno(), 'Link da lição copiado.');
+function rotaLicao(p) {
+  try { const r = JSON.parse(O.db64(p[1])); O.abc('X:1\n' + r.abc); let n = 7; for (const k of r.abc) n = (n * 31 + k.codePointAt(0)) >>> 0; const id = 'x' + n.toString(36);
+    if (!O.minha(id)) O.guardaMusica(id, { t: r.t, c: r.c, tr: r.tr || 0, nv: 0 }, r.abc); location.replace(`#aovivo/${id}/${p[2]}/${p[3]}`); }
+  catch (e) { O.aviso('Esse link de lição chegou cortado. Peça para o professor copiar de novo.', 5000); location.hash = 'hoje'; }
+}
 
 /* ================= TESTE DE 3 DIAS ================= */
 const DIAS = 3, UM = 864e5, ZAP = '5581991425631', LIBERA = [];
@@ -169,6 +176,6 @@ T.codigo = async () => { if (BANCO) { try { const r = await pede('orfeu_codigo',
   t.usados.push(h); t.ate = Math.max(Date.now(), t.ate) + 30 * UM; O.poe('teste', t); O.aviso('Acesso liberado por 30 dias.'); location.hash = 'hoje'; };
 
 O.antes = q => { desliga(); if (BANCO && !O.le('conta') && q !== 'creditos') { cadastro(); return true; } if (!resta().d && q !== 'creditos') { porta(); return true; } if (q === 'hoje' && visual() === 'cordas') { crianca(); return true; } return false; };
-O.rotas = { aovivo: rotaVivo, acesso: porta, visual: telaVisual, mais, escola };
+O.rotas = { aovivo: rotaVivo, acesso: porta, visual: telaVisual, mais, escola, licao: rotaLicao };
 O.aoAbrir = () => { veste(visual()); confere(); };
 })();

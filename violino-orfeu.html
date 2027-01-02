@@ -5,10 +5,10 @@
 <title>Orfeu para violino</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Noto+Music&display=swap">
-<meta name="description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu baixa ou alta e, no fim, mostra onde você correu, atrasou ou desafinou.">
+<meta name="description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu grave ou aguda demais e, no fim, mostra onde você correu, atrasou ou desafinou.">
 <link rel="canonical" href="https://demos-jeff.vercel.app/violino-orfeu">
 <meta property="og:title" content="Orfeu para violino">
-<meta property="og:description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu baixa ou alta e, no fim, mostra onde você correu, atrasou ou desafinou.">
+<meta property="og:description" content="O app que ouve você tocar violino: avisa na hora se a nota saiu grave ou aguda demais e, no fim, mostra onde você correu, atrasou ou desafinou.">
 <meta property="og:url" content="https://demos-jeff.vercel.app/violino-orfeu">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -84,25 +84,25 @@ footer{font-size:15px;color:#dcb9d6}footer a{color:var(--apricot)}
 <div class="two">
 <div style="padding-bottom:clamp(8px,5vw,72px)">
 <h1>Ele ouve você tocar e corrige na hora</h1>
-<p class="lead">Avisa na hora se a nota saiu baixa ou alta. Depois mostra onde você errou no ritmo e como acertar.</p>
+<p class="lead">Avisa na hora se a nota saiu grave ou aguda demais. Depois mostra onde você errou no ritmo e como acertar.</p>
 <p class="mil"><b>+1.500 músicas</b> Ouça o trecho e toque junto.</p>
 <a class="btn" href="/orfeu-app/">Testar 3 dias grátis</a>
 <p class="small">Sem cartão. Abre direto no navegador.</p>
 </div>
-<div class="tela"><video src="/img/orfeu-ao-vivo.mp4" poster="/img/orfeu-ao-vivo.jpg" width="540" height="1080" autoplay muted loop playsinline aria-label="Tela do Orfeu: as notas da Ode à Alegria passam, o app avisa Um pouco baixo, suba o dedo um fio, e a nota chega ao lugar"></video><p>O app de verdade, ouvindo a Ode à Alegria. Nota baixa? Ele avisa na hora.</p></div>
+<div class="tela"><video src="/img/orfeu-ao-vivo.mp4" poster="/img/orfeu-ao-vivo.jpg" width="540" height="1080" autoplay muted loop playsinline aria-label="Tela do Orfeu: as notas da Ode à Alegria passam, o app avisa Um pouco grave, suba o dedo um fio, e a nota chega ao lugar"></video><p>O app de verdade, ouvindo a Ode à Alegria. Nota grave demais? Ele avisa na hora.</p></div>
 </div></div></header>
 
 <section class="band white" id="como"><div class="in">
 <h2>Um metrônomo só marca o tempo. O Orfeu escuta você.</h2>
 <div class="passos">
-<div class="passo forte"><h3>Enquanto você toca</h3><p>Ele acompanha cada nota pelo microfone. Saiu baixa ou alta? Ele avisa ali mesmo e espera você acertar para seguir à próxima.</p>
-<svg viewBox="0 0 400 190" role="img" aria-label="Exemplo: o Sol começa baixo, o aluno sobe o dedo e a nota chega à faixa afinada">
+<div class="passo forte"><h3>Enquanto você toca</h3><p>Ele acompanha cada nota pelo microfone. Saiu grave ou aguda demais? Ele avisa ali mesmo e espera você acertar para seguir à próxima.</p>
+<svg viewBox="0 0 400 190" role="img" aria-label="Exemplo: o Sol começa grave demais, o aluno sobe o dedo e a nota chega à faixa afinada">
 <rect y="62" width="400" height="44" fill="#6f2479"/><text x="14" y="90" font-size="17" font-weight="700" fill="#fff3ea">Afinado</text>
 <path class="sobe" d="M14 176C60 168 84 184 120 174S190 172 222 140 250 86 282 84 340 88 388 83" fill="none" stroke="#ffc27a" stroke-width="8" stroke-linecap="round"/>
-<text x="14" y="134" font-size="18" font-weight="700" fill="#ff8f6b">Baixo. Suba um fio.</text><text x="276" y="46" font-size="21" font-weight="700" fill="#ffc27a">Agora sim!</text></svg></div>
+<text x="14" y="134" font-size="18" font-weight="700" fill="#ff8f6b">Grave. Suba um fio.</text><text x="276" y="46" font-size="21" font-weight="700" fill="#ffc27a">Agora sim!</text></svg></div>
 <div class="passo"><h3>Quando você termina</h3><p>Você grava o trecho e ele compara com a partitura, no tempo e na afinação. O resultado vem em frases, com o lugar exato.</p>
 <svg viewBox="0 0 410 128" role="img" aria-label="Exemplo de ritmo: dois compassos; no segundo, três notas saíram antes da hora"><g font-size="16" fill="#2b1030" text-anchor="middle"><text x="105" y="16">compasso 1</text><text x="309" y="16">compasso 2</text></g><path d="M200 6V104" stroke="#2b1030" stroke-width="5"/><path d="M30 40V100M80 40V100M130 40V100M180 40V100M234 40V100M284 40V100M334 40V100M384 40V100" stroke="#2b1030" stroke-width="2"/><circle cx="30" cy="70" r="11" fill="#6f2479"/><circle cx="81" cy="70" r="11" fill="#6f2479"/><circle cx="129" cy="70" r="11" fill="#6f2479"/><circle cx="181" cy="70" r="11" fill="#6f2479"/><circle cx="218" cy="70" r="11" fill="#b23a0a"/><circle cx="261" cy="70" r="11" fill="#b23a0a"/><circle cx="314" cy="70" r="11" fill="#b23a0a"/><circle cx="384" cy="70" r="11" fill="#6f2479"/><text x="288" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#b23a0a">aqui você correu</text></svg>
-<ul class="diz"><li>Você adiantou 3 notas no compasso 2.<span>Conte em voz alta a subdivisão ali.</span></li><li>Seu 3º dedo está baixo quase sempre.<span>Leve a ponta um tiquinho em direção ao cavalete.</span></li></ul></div>
+<ul class="diz"><li>Você adiantou 3 notas no compasso 2.<span>Conte em voz alta a subdivisão ali.</span></li><li>Seu 3º dedo está grave quase sempre.<span>Leve a ponta um tiquinho em direção ao cavalete.</span></li></ul></div>
 </div><p style="margin-top:16px;font-size:15px">Exemplos do tipo de retorno que o app dá.</p></div></section>
 
 <section class="band sky"><div class="in two">
@@ -156,9 +156,9 @@ document.querySelectorAll('[data-wa]').forEach(a=>a.href+='?text='+msg);
 const N=[['Fá♯',369.99,80],['Fá♯',369.99,80],['Sol',392,75],['Lá',440,70],['Lá',448,70,1],['Sol',392,75],['Fá♯',369.99,80],['Mi',329.63,85]];
 const s=document.getElementById('pauta'),d=document.getElementById('dica');
 s.innerHTML='<path d="M10 45H430M10 55H430M10 65H430M10 75H430M10 85H430M244 45V85M430 45V85" stroke="#2b1030" stroke-width="1.1"/><text x="12" y="85" font-size="40" font-family="Noto Music" fill="#2b1030">𝄞</text><g font-family="Noto Music" font-size="24" fill="#2b1030"><text x="40" y="53">♯</text><text x="50" y="68">♯</text></g><g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="25" fill="#2b1030" text-anchor="middle"><text x="78" y="64">4</text><text x="78" y="85">4</text></g>'+
-N.map((n,i)=>{const x=106+i*38+(i>3?21:0),c=n[3]?'#b23a0a':'#6f2479';return `<g role="button" tabindex="0" data-i="${i}" aria-label="${n[0]}, ${n[3]?'alta':'afinada'}"><rect x="${x-20}" y="25" width="40" height="85" fill="transparent"/>${n[3]?`<circle cx="${x}" cy="${n[2]}" r="14" fill="#ffe9dc" stroke="${c}" stroke-width="2"/>`:''}<ellipse cx="${x}" cy="${n[2]}" rx="6.4" ry="4.6" fill="${c}"/><path d="M${x+5.6} ${n[2]-1}v-31" stroke="${c}" stroke-width="1.7"/></g>`}).join('');
+N.map((n,i)=>{const x=106+i*38+(i>3?21:0),c=n[3]?'#b23a0a':'#6f2479';return `<g role="button" tabindex="0" data-i="${i}" aria-label="${n[0]}, ${n[3]?'aguda':'afinada'}"><rect x="${x-20}" y="25" width="40" height="85" fill="transparent"/>${n[3]?`<circle cx="${x}" cy="${n[2]}" r="14" fill="#ffe9dc" stroke="${c}" stroke-width="2"/>`:''}<ellipse cx="${x}" cy="${n[2]}" rx="6.4" ry="4.6" fill="${c}"/><path d="M${x+5.6} ${n[2]-1}v-31" stroke="${c}" stroke-width="1.7"/></g>`}).join('');
 let ac;
-const fala=n=>{d.replaceChildren();const b=document.createElement('b');b.textContent=n[3]?'Este Lá saiu alto':n[0]+' afinado';d.append(b,n[3]?'Compare com a corda Lá solta: as duas precisam soar iguais.':'Pode seguir para a próxima.')};
+const fala=n=>{d.replaceChildren();const b=document.createElement('b');b.textContent=n[3]?'Este Lá saiu agudo':n[0]+' afinado';d.append(b,n[3]?'Compare com a corda Lá solta: as duas precisam soar iguais.':'Pode seguir para a próxima.')};
 const toca=i=>{const n=N[i];fala(n);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter(),o=ac.createOscillator();o.type='sawtooth';o.frequency.value=n[1];f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.09);g.gain.setValueAtTime(.13,t+.5);g.gain.linearRampToValueAtTime(0,t+.85);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.9)}catch(e){}};
 s.addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)toca(+g.dataset.i)});
 s.addEventListener('keydown',e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(+g.dataset.i)}});
